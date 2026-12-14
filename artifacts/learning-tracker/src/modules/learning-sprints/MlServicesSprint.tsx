@@ -39,17 +39,23 @@ function Source({ href, children }: { href: string; children: string }) {
   </a>;
 }
 
-function RequestTrace({ progress, complete }: {
+function RequestTrace({ progress, complete, challenge=false }: {
+  challenge?:boolean;
   progress: ReadonlySet<string>;
   complete: (id: string) => void;
 }) {
-  const [scenario, select] = useState("ok");
+  const [scenario, select] = useState(()=>challenge?(faults.find(f=>!progress.has(f.id))??faults[0]).id:"ok");
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const fault = faults.find((item) => item.id === scenario);
   const end = fault?.failure ?? requestStages.length - 1;
   const failed = fault && step === end;
-  const signal = failed ? fault.observed : requestStages[step].detail;
+  const signal = failed ? fault.observed : step===0 && fault ? ({
+    dns:"Клиент отправляет POST /predict на predcit:8000. Ожидаемый адрес — predict:8000.",
+    port:"Клиент отправляет POST /predict на predict:8080. Сервис слушает порт 8000.",
+    body:"Клиент отправляет POST /predict на predict:8000. В теле указана только зона отправления."
+  } as Record<string,string>)[fault.id] : requestStages[step].detail;
+  const remaining=faults.find(item=>item.id!==scenario&&!progress.has(item.id));
   const correct = !!failed && answer === fault.correct;
 
   const choose = (id: string) => {
@@ -62,16 +68,16 @@ function RequestTrace({ progress, complete }: {
     <section className="ml-trace" aria-labelledby="ml-trace-title">
       <div className="ml-section-heading">
         <Network size={19} aria-hidden="true" />
-        <h3 id="ml-trace-title">Проследи запрос</h3>
+        <h3 id="ml-trace-title">{challenge?"Почему API не отвечает?":"Проследи запрос"}</h3>
       </div>
-      <p>Учебная симуляция по принципу Capture/Forward в Cisco Packet Tracer. Выбери сбой, пройди запрос по шагам и определи, что исправить.</p>
+      <p>Сервис должен вернуть прогноз поездки. Нажимай «Следующий шаг», пока запрос не остановится. По сообщению об ошибке выбери, что исправить.</p>
       <label className="ml-scenario">
         Сценарий
         <select value={scenario} onChange={(event) => choose(event.target.value)}>
           <option value="ok">Исправный запрос</option>
-          {faults.map((item) => (
+          {faults.map((item,i) => (
             <option key={item.id} value={item.id}>
-              {item.title}{progress.has(item.id) ? " · пройден" : ""}
+              {challenge ? "Запрос "+(i+1) : item.title}{progress.has(item.id) ? " · пройден" : ""}
             </option>
           ))}
         </select>
@@ -116,10 +122,12 @@ function RequestTrace({ progress, complete }: {
             ? `Верно. ${fault.reason}`
             : "Проверь, до какого этапа дошёл запрос. Попробуй ещё раз.")}
         </p>
+        {correct && (remaining ? <button className="ml-control ml-primary" type="button" onClick={()=>choose(remaining.id)}>Следующий сбой <ArrowRight size={16}/></button> : <strong>Все три сбоя разобраны.</strong>)}
       </div>}
+      {!fault && step===end && <p role="status">Запрос прошёл успешно. Выбери в списке запрос со сбоем.</p>}
       <footer>
         <span>{faults.filter((item) => progress.has(item.id)).length} из {faults.length} сбоев разобрано</span>
-        <Source href={sources.simulation}>Cisco · Simulation Mode</Source>
+        {!challenge && <Source href={sources.simulation}>Cisco · Simulation Mode</Source>}
       </footer>
     </section>
   );
@@ -179,8 +187,8 @@ export default function MlServicesSprint() {
 
   if(active.simulator && search.get("trace")==="1")return <div className="ml-room">
     <a className="learning-sprint-back" href={"/algorithms"+(search.has("preview")?"?preview":"")}>← Practice Lab</a>
-    <RequestTrace progress={progress} complete={(id)=>changeProgress(id,true)}/>
-    <p role="status">{saveError?"Не удалось сохранить в браузере": "Пройдено сценариев · "+faults.filter(f=>progress.has(f.id)).length+" / "+faults.length}</p>
+    <RequestTrace challenge progress={progress} complete={(id)=>changeProgress(id,true)}/>
+    {saveError&&<p role="alert">Не удалось сохранить результат в браузере.</p>}
     <a className="learning-sprint-back" href={mlSprintPath+"?step=network"+(search.has("preview")?"&preview":"")}>К занятию о сетях →</a>
   </div>;
   return <div className="ml-room">
