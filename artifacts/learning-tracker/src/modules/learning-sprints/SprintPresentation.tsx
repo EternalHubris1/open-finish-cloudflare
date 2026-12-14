@@ -71,9 +71,9 @@ export function SprintPageHeader({
     <>
       <Link
         className="learning-sprint-back"
-        href={`/reflections${preview ? "?preview" : ""}#learning-sprints`}
+        href={`/learn/sprints${preview ? "?preview" : ""}`}
       >
-        <ArrowLeft size={16} aria-hidden="true" />К спринтам
+        <ArrowLeft size={16} aria-hidden="true" />К спринтам Practice Lab
       </Link>
       <header className="learning-sprint-heading">
         <p className="learning-sprint-meta">Учебный спринт</p>

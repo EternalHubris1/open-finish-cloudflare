@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "nareshka",
+      "title": "Нарешка · ML Math",
+      "url": "https://nareshka.ru/learning?tab=practice&search=косинус",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy · метод наименьших квадратов",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "pandas",
+      "title": "pandas · статистика групп",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "sklearn",
+      "title": "scikit-learn · precision и recall",
+      "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html",
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "validation",
+      "title": "scikit-learn · ошибка на новых данных",
+      "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_train_error_vs_test_error.html",
+      "reviewedAt": "2026-12-14"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "dojo-ds-dot",
+      "title": "Скалярное произведение",
+      "concept": "Линейная алгебра",
+      "requires": [],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Easy",
+      "statement": "Напиши dot_product(a, b) с циклом без NumPy. Сложи попарные произведения координат. Для векторов разной длины подними ValueError. В solve перехвати эту ошибку и верни строку 'shape'. Пустая сумма равна нулю. Не меняй входные списки.",
+      "starter": "def solve(a, b):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Сначала проверь размеры. Обычный zip остановится на коротком векторе.",
+        "Инициализируй сумму нулём."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              -2,
+              1
+            ],
+            [
+              2,
+              4,
+              0
+            ]
+          ],
+          "expected": -2
+        },
+        {
+          "args": [
+            [],
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": "shape"
+        },
+        {
+          "args": [
+            [
+              0.5,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "expected": 8
+        }
+      ],
+      "revision": 1,
+      "sourceId": "nareshka",
+      "kind": "adaptation"
+    },
+    {
+      "id": "dojo-ds-cos",
+      "title": "Косинусная близость",
+      "concept": "Сходство векторов",
+      "requires": [
+        "dojo-ds-dot"
+      ],
+      "topic": "NumPy",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "С помощью NumPy найди косинус угла между ненулевыми векторами одинаковой длины. Верни число Python, округлённое до 6 знаков. Проверь, влияет ли растяжение одного вектора вдвое на ответ.",
+      "starter": "import numpy as np\n\ndef solve(a, b):\n    pass\n",
+      "packages": [
+        "numpy"
+      ],
+      "hints": [
+        "Раздели скалярное произведение на произведение длин.",
+        "Длину можно найти через np.linalg.norm. Для ответа используй round(float(value), 6)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              2,
+              1
+            ],
+            [
+              -1,
+              2
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            [
+              -2,
+              -4
+            ]
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "expected": 0.707107
+        }
+      ],
+      "revision": 1,
+      "sourceId": "nareshka",
+      "kind": "adaptation"
+    },
+    {
+      "id": "dojo-ds-rank",
+      "title": "Поиск похожего объекта",
+      "concept": "Поиск по эмбеддингам",
+      "requires": [
+        "dojo-ds-cos"
+      ],
+      "topic": "NumPy",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Для ненулевого запроса и непустого списка ненулевых эмбеддингов одинаковой размерности верни индекс самого близкого по косинусу. При равенстве выбери первый. Нумерация с нуля.",
+      "starter": "import numpy as np\n\ndef solve(query, items):\n    pass\n",
+      "packages": [
+        "numpy"
+      ],
+      "hints": [
+        "Большая длина сама по себе не означает близость.",
+        "Сравни направления после нормализации по строкам."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              0
+            ],
+            [
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              0
+            ],
+            [
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                1
+              ]
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              2,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              0,
+              1
+            ],
+            [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": 2
+        }
+      ],
+      "revision": 1,
+      "sourceId": null,
+      "kind": "original"
+    },
+    {
+      "id": "dojo-ds-predict",
+      "title": "Прогноз по таблице",
+      "concept": "Регрессия",
+      "requires": [
+        "dojo-ds-dot"
+      ],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Каждая строка X описывает поездку. Умножь её на вектор коэффициентов w и добавь свободный член b. Верни список прогнозов в порядке строк. Если строк нет, верни пустой список.",
+      "starter": "def solve(X, w, b):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Количество весов равно числу признаков.",
+        "Смещение прибавляется один раз на строку."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            [
+              2,
+              -1
+            ],
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ]
+        },
+        {
+          "args": [
+            [],
+            [
+              3
+            ],
+            2
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                0
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              -2
+            ],
+            5
+          ],
+          "expected": [
+            5,
+            -3
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                3,
+                0,
+                1
+              ]
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            -1
+          ],
+          "expected": [
+            5
+          ]
+        }
+      ],
+      "revision": 1,
+      "sourceId": null,
+      "kind": "original"
+    },
+    {
+      "id": "dojo-ds-mse",
+      "title": "Средняя квадратичная ошибка",
+      "concept": "Оценка регрессии",
+      "requires": [
+        "dojo-ds-predict"
+      ],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Даны два непустых списка одинаковой длины. Вычисли среднее квадратов разностей между наблюдениями и прогнозами. Округли итог до 6 знаков.",
+      "starter": "def solve(actual, predicted):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Разности противоположного знака не должны погашать друг друга.",
+        "Проверь, что делишь сумму на число наблюдений."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              4
+            ]
+          ],
+          "expected": 0.333333
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              -1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": 5
+        }
+      ],
+      "revision": 1,
+      "sourceId": null,
+      "kind": "original"
+    },
+    {
+      "id": "dojo-ds-metric",
+      "title": "Точность и полнота",
+      "concept": "Классификация",
+      "requires": [],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Easy",
+      "statement": "Модель отмечает подозрительные операции единицей. Верни список [precision, recall] по двум бинарным массивам одинаковой длины. Если знаменатель равен нулю, соответствующая метрика равна 0. Округли каждую до 6 знаков.",
+      "starter": "def solve(actual, predicted):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Общий числитель — верно найденные единицы.",
+        "Для precision посчитай предсказанные единицы, для recall — настоящие."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "expected": [
+            0.5,
+            0.333333
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ]
+        }
+      ],
+      "revision": 1,
+      "sourceId": "sklearn",
+      "kind": "original"
+    },
+    {
+      "id": "dojo-ds-threshold",
+      "title": "Порог с ограничением на полноту",
+      "concept": "Выбор модели",
+      "requires": [
+        "dojo-ds-metric"
+      ],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Выбери наибольший порог из списка thresholds, при котором найдены все положительные объекты. Модель выдаёт единицу при score ≥ порогу. Есть хотя бы один положительный объект. Если подходящих порогов нет, верни None.",
+      "starter": "def solve(actual, scores, thresholds):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Какой минимальный балл у настоящих положительных примеров?",
+        "Порядок порогов произвольный."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0.9,
+              0.6,
+              0.3
+            ],
+            [
+              0.3,
+              0.2,
+              0.4
+            ]
+          ],
+          "expected": 0.3
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            [
+              0.1
+            ],
+            [
+              0.4
+            ]
+          ],
+          "expected": null
+        },
+        {
+          "args": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            [
+              0.7,
+              0.9
+            ],
+            []
+          ],
+          "expected": null
+        }
+      ],
+      "revision": 1,
+      "sourceId": "sklearn",
+      "kind": "original"
+    },
+    {
+      "id": "dojo-ds-fit",
+      "revision": 1,
+      "kind": "original",
+      "sourceId": "numpy",
+      "title": "Обучи прямую по точкам",
+      "concept": "Оценка параметров",
+      "requires": [
+        "dojo-ds-predict"
+      ],
+      "topic": "NumPy",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "По наблюдениям x и y найди коэффициенты прямой y ≈ wx + b методом наименьших квадратов. В x хотя бы два различных значения. Верни список [w, b] с округлением до 6 знаков.",
+      "starter": "import numpy as np\n\ndef solve(x, y):\n    pass\n",
+      "packages": [
+        "numpy"
+      ],
+      "hints": [
+        "Собери матрицу с двумя столбцами — x и единицы.",
+        "Возьми первый результат np.linalg.lstsq с rcond=None. Преобразуй ответ в список чисел Python."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              5
+            ]
+          ],
+          "expected": [
+            2,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "expected": [
+            -2,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            0.5,
+            1.833333
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              4,
+              8
+            ],
+            [
+              7,
+              7,
+              7
+            ]
+          ],
+          "expected": [
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dojo-ds-segments",
+      "revision": 1,
+      "kind": "original",
+      "sourceId": "pandas",
+      "title": "Выручка по сегментам",
+      "concept": "Агрегации",
+      "requires": [],
+      "topic": "pandas",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Строки имеют вид [сегмент, выручка]. Найди медиану выручки каждого сегмента без пропусков None. Пропусти группы без наблюдений. Верни пары [сегмент, медиана] по алфавиту в виде списка списков.",
+      "starter": "import pandas as pd\n\ndef solve(rows):\n    pass\n",
+      "packages": [
+        "pandas"
+      ],
+      "hints": [
+        "При создании DataFrame явно укажи имена столбцов.",
+        "Удали пропуски перед groupby, затем используй median."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                "B",
+                8
+              ],
+              [
+                "A",
+                10
+              ],
+              [
+                "A",
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "A",
+              7.5
+            ],
+            [
+              "B",
+              8
+            ]
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                null
+              ],
+              [
+                "B",
+                0
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "B",
+              0
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                1
+              ],
+              [
+                "A",
+                null
+              ],
+              [
+                "A",
+                4
+              ],
+              [
+                "A",
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "A",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dojo-ds-validate",
+      "revision": 1,
+      "kind": "original",
+      "sourceId": "validation",
+      "title": "Выбор регуляризации",
+      "concept": "Валидация",
+      "requires": [
+        "dojo-ds-mse"
+      ],
+      "topic": "Data analysis",
+      "track": "data",
+      "difficulty": "Medium",
+      "statement": "Получены строки [alpha, MSE обучения, MSE валидации]. Выбери alpha с минимальной ошибкой валидации. При равенстве предпочти большую регуляризацию. Для пустого набора верни None.",
+      "starter": "def solve(rows):\n    pass\n",
+      "packages": [],
+      "hints": [
+        "Минимум ошибки обучения плохо характеризует перенос.",
+        "Сравни пары (ошибка валидации, −alpha)."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                0,
+                0,
+                9
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                2,
+                4,
+                6
+              ]
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                3,
+                1,
+                1
+              ]
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null
+        },
+        {
+          "args": [
+            [
+              [
+                0.2,
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": 0.2
+        }
+      ]
+    }
+  ]
+}

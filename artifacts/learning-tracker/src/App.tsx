@@ -31,6 +31,7 @@ const Cabinet = lazy(() => import("@/pages/alerts"));
 const Settings = lazy(() => import("@/pages/profile"));
 const Achievements = lazy(() => import("@/pages/achievements"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const Study = lazy(() => import("@/modules/learning-sprints/Study"));
 const PracticeLab = lazy(() => import("@/modules/algorithm-trainer/PracticeLab"));
 const MlServicesSprint = lazy(() => import("@/modules/learning-sprints/MlServicesSprint"));
 const LinearModelsSprintPage = lazy(() => import("@/modules/learning-sprints/LinearModelsSprint").then((module) => ({ default: module.LinearModelsSprintPage })));
@@ -209,6 +210,9 @@ class RouteErrorBoundary extends Component<
 function Router({ onLogout }: { onLogout: () => Promise<void> }) {
   const [location] = useLocation();
   const { enabled: visualEffectsEnabled } = useVisualEffects();
+  useEffect(() => {
+    document.querySelector(".samurai-site > main")?.scrollTo(0,0);
+  },[location]);
 
   return (
     <div
@@ -254,19 +258,27 @@ function Router({ onLogout }: { onLogout: () => Promise<void> }) {
       <div className="fixed top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#ff7a68]/45 to-transparent z-50 pointer-events-none" />
 
       <AppSidebar onLogout={onLogout} />
-      <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden relative z-10 h-screen">
+      <main key={location} className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden relative z-10 h-screen">
         <RouteErrorBoundary resetKey={location}>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Switch>
               <Route path="/" component={Dashboard} />
               <Route path="/activities" component={Activities} />
+              <Route path="/learn" component={Study} />
+              <Route path="/learn/sprints" component={Study} />
+              <Route path="/learn/system-design" component={Study} />
+              <Route path="/learn/predict" component={Study} />
+              <Route path="/learn/ds" component={Study} />
+              <Route path="/learn/resources" component={Study} />
               <Route path="/algorithms" component={PracticeLab} />
               <Route path="/algorithms/:track" component={PracticeLab} />
               <Route path="/reflections/sprints/ml-services" component={MlServicesSprint} />
               <Route path="/reflections/sprints/linear-models" component={LinearModelsSprintPage} />
               <Route path="/activities/:id" component={ActivityDetail} />
               <Route path="/history" component={History} />
-              <Route path="/reflections" component={Cabinet} />
+              <Route path="/reflections">
+                {new URLSearchParams(window.location.search).has("sprint") ? <LinearModelsSprintPage/> : window.location.hash==="#learning-sprints" ? <Study/> : <Cabinet/>}
+              </Route>
               <Route path="/streaks" component={Achievements} />
               <Route path="/achievements" component={Achievements} />
               <Route path="/alerts" component={Cabinet} />

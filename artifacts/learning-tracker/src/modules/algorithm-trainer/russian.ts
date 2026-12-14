@@ -15,6 +15,7 @@ export const russianLabels: Record<string, string> = {
   Intervals: "Интервалы",
   "Math & bits": "Математика и биты",
   Tries: "Префиксные деревья",
+  "Data analysis": "Анализ данных",
   Foundation: "Лёгкая",
   Easy: "Лёгкая",
   Medium: "Средняя",

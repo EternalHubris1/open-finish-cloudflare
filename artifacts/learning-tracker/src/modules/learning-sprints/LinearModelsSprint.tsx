@@ -15,6 +15,7 @@ import {
   type LessonRecord,
   type LessonState,
 } from "../../../../../modules/learning-sprints/linear-models";
+import { LineGame } from "./LineGame";
 import "./sprint.css";
 
 const preview =
@@ -617,6 +618,7 @@ export default function LinearModelsSprint({
                 ? "Тестовый режим: сохранение только в этой вкладке, переживает перезагрузку; аккаунт не изменяется."
                 : "Содержание уже доступно. Запись спринта создаётся только при первом сохранении занятия; просмотр не записывает прогресс."}
             </p>
+            <LineGame preview={preview} />
             <div className="math-curriculum">
               <aside className="math-outline" aria-label="План матспринта">
                 <div className="math-outline-head">

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   Home,
   Target,
@@ -12,6 +12,10 @@ import {
   BookOpenText,
   ChevronRight,
   Code2,
+  GraduationCap,
+  Library,
+  Sigma,
+  BriefcaseBusiness,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import dashboardThreshold from "@/assets/environments/optimized/dashboard-threshold.webp";
@@ -57,20 +61,50 @@ const orientationRoutes: SidebarRoute[] = [
   {
     path: "/reflections",
     label: "Cabinet",
-    cue: "Reflections & tools",
+    cue: "Прогресс и вехи",
     icon: BookOpenText,
     scene: readingRoom,
     scenePosition: "object-center",
   },
 ];
 
-const longViewRoutes: SidebarRoute[] = [
+const studyRoutes: SidebarRoute[] = [
   {
     path: "/algorithms",
     label: "Practice Lab",
-    cue: "Practice maps",
+    cue: "Задачи и тренажёры",
     icon: Code2,
     scene: practiceHall,
+  },
+  {
+    path: "/learn/system-design",
+    label: "System Design",
+    cue: "40 уроков",
+    icon: Library,
+    scene: readingRoom,
+  },
+  {
+    path: "/algorithms/due",
+    label: "Повторение",
+    cue: "Очередь задач",
+    icon: Sigma,
+    scene: zenGarden,
+  },
+  {
+    path: "/learn/resources",
+    label: "Материалы",
+    cue: "Курсы и игры",
+    icon: BookOpenText,
+    scene: armoryRoom,
+  },
+];
+
+const longViewRoutes: SidebarRoute[] = [
+  {
+    path: "/alerts",
+    label: "Планирование",
+    cue: "Доски и заметки",
+    icon: CalendarDays,
   },
   {
     path: "/achievements",
@@ -92,6 +126,17 @@ const utilityRoutes: SidebarRoute[] = [
 ];
 
 function routeIsActive(location: string, path: string) {
+  path = path.split("?")[0];
+  if (path === "/algorithms")
+    return (
+      (location.startsWith("/algorithms") ||
+        location.startsWith("/learn") ||
+        location.startsWith("/reflections/sprints/")) &&
+      !["/algorithms/due", "/learn/resources", "/learn/system-design"].includes(
+        location,
+      )
+    );
+  // The planning tools have a separate work route.
   return path === "/"
     ? location === path
     : location === path || location.startsWith(`${path}/`);
@@ -113,7 +158,7 @@ function DesktopRoute({
         "sidebar-route group relative flex min-h-12 items-center gap-3 overflow-hidden rounded-2xl border px-2.5 py-2",
         active
           ? "border-[#ff8b7c]/48 bg-[linear-gradient(100deg,rgba(255,111,97,.24),rgba(255,194,104,.08)_70%,transparent)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_14px_34px_rgba(0,0,0,.24),0_0_24px_rgba(255,111,97,.08)]"
-          : "border-white/[.055] bg-white/[.014] text-white/52 hover:border-[#ffb1a7]/25 hover:bg-white/[.06] hover:text-white/90",
+          : "border-white/[.055] bg-white/[.014] text-white/75 hover:border-[#ffb1a7]/25 hover:bg-white/[.06] hover:text-white/90",
       )}
       data-testid={`nav-${route.label.toLowerCase()}`}
     >
@@ -158,10 +203,10 @@ function DesktopRoute({
         </span>
         <span
           className={cn(
-            "mt-0.5 block truncate text-[8px] font-bold uppercase tracking-[.15em] transition-colors",
+            "mt-0.5 block truncate text-[10px] font-medium tracking-wide transition-colors",
             active
-              ? "text-[#ff9a89]/62"
-              : "text-white/20 group-hover:text-white/34",
+              ? "text-[#ff9a89]/90"
+              : "text-white/60 group-hover:text-white/80",
           )}
         >
           {route.cue}
@@ -217,7 +262,64 @@ function RouteSection({
 export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
   const [location] = useLocation();
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
-  const mobilePrimaryRoutes = orientationRoutes;
+  const search = useSearch();
+  const legacy =
+    location === "/reflections" &&
+    (new URLSearchParams(search).has("sprint") ||
+      window.location.hash === "#learning-sprints");
+  const studying =
+    legacy || /^\/(learn|algorithms|reflections\/sprints)(\/|$)/.test(location);
+  const preview =
+    import.meta.env.DEV && new URLSearchParams(search).has("preview");
+  const prefix = preview ? "dojo.preview." : "dojo.live.";
+  const target = studying ? "work" : "study";
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        prefix + (studying ? "study" : "work"),
+        (legacy
+          ? new URLSearchParams(search).has("sprint")
+            ? "/reflections/sprints/linear-models"
+            : "/learn"
+          : location) + window.location.search,
+      );
+    } catch {
+      /* Private mode can disable storage. */
+    }
+  }, [location, search, prefix, studying]);
+  const hrefFor = (path: string) =>
+    preview && !path.includes("?") ? path + "?preview" : path;
+  let resume = hrefFor(studying ? "/" : "/algorithms");
+  try {
+    const saved = sessionStorage.getItem(prefix + target);
+    if (
+      saved &&
+      (studying
+        ? /^\/(?:activities(?:\/[0-9]+)?|history|reflections|achievements|alerts|settings|profile|streaks)?(?:\?|$)/
+        : /^\/(?:learn(?:\/(?:ds|resources|system-design|predict|sprints))?|algorithms(?:\/(?:path|data|due|math))?|reflections\/sprints\/(?:linear-models|ml-services))(?:\?|$)/
+      ).test(saved)
+    )
+      resume = saved;
+  } catch {
+    /* Use the section home. */
+  }
+  const routeList = (studying ? studyRoutes : orientationRoutes).map(
+    (route) => ({ ...route, path: hrefFor(route.path) }),
+  );
+  const mobilePrimaryRoutes = [
+    ...routeList.slice(0, 3),
+    {
+      path: resume,
+      label: studying ? "Работа" : "Учёба",
+      icon: studying ? BriefcaseBusiness : GraduationCap,
+    },
+  ];
+  const mobileMoreRoutes = [
+    ...routeList.slice(3),
+    ...(studying
+      ? []
+      : longViewRoutes.map((r) => ({ ...r, path: hrefFor(r.path) }))),
+  ];
   useEffect(() => setMobileMoreOpen(false), [location]);
 
   return (
@@ -249,19 +351,56 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
               </p>
             </div>
           </div>
+          <nav
+            aria-label="Раздел сайта"
+            className="mt-4 flex rounded-2xl bg-black/40 p-1"
+          >
+            {["Работа", "Учёба"].map((label, i) => {
+              const active = studying === (i === 1);
+              return (
+                <Link
+                  key={label}
+                  href={
+                    active ? hrefFor(studying ? "/algorithms" : "/") : resume
+                  }
+                  aria-current={active ? "true" : undefined}
+                  className={cn(
+                    "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-medium focus-visible:ring-2 focus-visible:ring-white active:scale-95 motion-safe:transition",
+                    active
+                      ? studying
+                        ? "bg-[#96dfce] text-[#102421]"
+                        : "bg-[#ff9a89] text-[#321410]"
+                      : "text-white/75 hover:bg-white/10",
+                  )}
+                >
+                  {i === 1 ? (
+                    <GraduationCap size={16} />
+                  ) : (
+                    <BriefcaseBusiness size={16} />
+                  )}
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
         </header>
 
         <nav className="relative flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto border-y border-white/[.035] bg-black/[.08] px-3 py-5">
           <RouteSection
-            label="Practice"
-            routes={orientationRoutes}
+            label={studying ? "Учебные разделы" : "Рабочее пространство"}
+            routes={routeList}
             location={location}
           />
-          <RouteSection
-            label="Waypoints"
-            routes={longViewRoutes}
-            location={location}
-          />
+          {!studying && (
+            <RouteSection
+              label="Waypoints"
+              routes={longViewRoutes.map((r) => ({
+                ...r,
+                path: hrefFor(r.path),
+              }))}
+              location={location}
+            />
+          )}
           <div className="mt-auto border-t border-white/[.055] pt-3">
             <div
               className="grid grid-cols-2 gap-2"
@@ -321,12 +460,16 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
                 "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[8px] font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
                 active
                   ? "border-[#ff7868]/14 bg-[#ff7868]/10 text-[#ff9a89]"
-                  : "border-transparent text-white/32",
+                  : "border-transparent text-white/75",
               )}
             >
               <Icon className="relative z-10 h-5 w-5" />
               <span className="relative z-10 max-w-full truncate">
-                {route.label}
+                {route.label === "Practice Lab"
+                  ? "Практика"
+                  : route.label === "System Design"
+                    ? "Системы"
+                    : route.label}
               </span>
               {active && (
                 <span className="absolute z-10 top-0 h-0.5 w-5 rounded-full bg-[#ff8b7c]" />
@@ -345,7 +488,7 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
             "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[8px] font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
             mobileMoreOpen
               ? "border-[#ff7868]/14 bg-[#ff7868]/10 text-[#ff9a89]"
-              : "border-transparent text-white/32",
+              : "border-transparent text-white/70",
           )}
         >
           {mobileMoreOpen ? (
@@ -353,14 +496,14 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
           ) : (
             <MoreHorizontal className="h-5 w-5" />
           )}
-          More
+          Ещё
         </button>
         {mobileMoreOpen && (
           <div className="quiet-reveal absolute bottom-[calc(100%+.65rem)] right-2 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#0b0e14]/97 p-2 shadow-[0_24px_80px_rgba(0,0,0,.55)] backdrop-blur-2xl">
             <p className="px-3 pb-2 pt-1 text-[8px] font-bold uppercase tracking-[.22em] text-white/22">
-              Waypoints
+              Ещё
             </p>
-            {longViewRoutes.map((route) => {
+            {mobileMoreRoutes.map((route) => {
               const Icon = route.icon;
               const active = routeIsActive(location, route.path);
               return (

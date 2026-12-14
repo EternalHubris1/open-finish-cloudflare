@@ -5,8 +5,8 @@ import verticalOrnament from "@/assets/patterns/japanese-ornament-transparent-v2
 import seatedSamuraiSignal from "@/assets/icons/seated-samurai-signal.png";
 import { SessionNotes } from "./reflections";
 import { SessionRecordsPanel } from "@/components/session-records-panel";
-import LinearModelsSprint, { LinearModelsSprintCard } from "@/modules/learning-sprints/LinearModelsSprint";
-import { MlServicesSprintCard } from "@/modules/learning-sprints/MlServicesSprint";
+// Study rooms use dedicated routes.
+import { Link as StudyLink } from "wouter";
 import {
   addDays,
   differenceInCalendarDays,
@@ -265,11 +265,12 @@ export default function Cabinet() {
   const preview =
     import.meta.env.DEV &&
     new URLSearchParams(window.location.search).has("preview");
+  const summary=window.location.pathname==="/reflections";
   const alertsQuery = useListAlerts({
-    query: { enabled: !preview, queryKey: getListAlertsQueryKey() },
+    query: { enabled: !preview && !summary, queryKey: getListAlertsQueryKey() },
   });
   const activitiesQuery = useListActivities({
-    query: { enabled: !preview, queryKey: getListActivitiesQueryKey() },
+    query: { enabled: !preview && !summary, queryKey: getListActivitiesQueryKey() },
   });
   const milestonesQuery = useListMilestones({
     query: { enabled: !preview, queryKey: getListMilestonesQueryKey() },
@@ -278,7 +279,7 @@ export default function Cabinet() {
     query: { enabled: !preview, queryKey: getListSprintsQueryKey() },
   });
   const cabinetQuery = useListDojoCabinet({
-    query: { enabled: !preview, queryKey: getListDojoCabinetQueryKey() },
+    query: { enabled: !preview && !summary, queryKey: getListDojoCabinetQueryKey() },
   });
   const alerts = Array.isArray(alertsQuery.data) ? alertsQuery.data : [];
   const activities = Array.isArray(activitiesQuery.data)
@@ -955,11 +956,24 @@ export default function Cabinet() {
     milestonesLoading ||
     sprintsLoading ||
     cabinetLoading;
-  useEffect(() => {
-    if (!loading && window.location.hash === "#learning-sprints") {
-      document.getElementById("learning-sprints")?.scrollIntoView({ block: "start" });
-    }
-  }, [loading]);
+  if(summary){
+    const href=(path:string)=>preview?path+"?preview":path;
+    return <div className="mx-auto max-w-4xl space-y-6 px-5 pt-9 pb-28 text-white">
+      <h1 className="text-3xl font-semibold">Cabinet</h1>
+      <nav className="flex flex-wrap gap-3 text-sm text-[#99e4d4]" aria-label="Прогресс">
+        {[["/achievements","Достижения"],["/history","История"],["/alerts","Все доски и вехи"]].map(([path,label])=><StudyLink key={path} href={href(path)} className="flex min-h-11 items-center rounded-xl border border-white/15 px-4 hover:bg-white/10">{label} →</StudyLink>)}
+      </nav>
+      {milestonesLoading||sprintsLoading?<p role="status">Загружаем прогресс…</p>:!preview&&(sprintsQuery.isError||milestonesQuery.isError)?<p role="alert">Не удалось загрузить прогресс. <button onClick={()=>{void sprintsQuery.refetch();void milestonesQuery.refetch()}}>Повторить</button></p>:<>
+      <section><h2 className="mb-2 text-xl">Вехи · {completeMilestones.length} из {milestones.length}</h2>
+      {!milestones.length&&<p className="text-white/70">Пока нет вех.</p>}
+      {[...openMilestones,...completeMilestones].slice(0,6).map(m=><StudyLink key={m.id} href={href("/alerts")} className="flex min-h-12 items-center justify-between gap-4 border-b border-white/15 py-2">{m.title}<small>{m.status==="open"?"В работе":m.status}</small></StudyLink>)}</section>
+      <section><h2 className="mb-2 text-xl">Завершённые доски и архив</h2>
+      {!completeSprints.length&&<p className="text-white/70">Закрытые доски появятся здесь.</p>}
+      {completeSprints.map(s=><details key={s.id} className="border-b border-white/15 py-2"><summary className="min-h-11 cursor-pointer py-3">{s.title} · {s.dueDate} · {s.status}</summary>
+      {s.steps.map(step=><p key={step.id} className="py-2 text-white/80">{step.plannedDate} · {step.title} · {step.status}</p>)}</details>)}</section>
+      </>}
+    </div>
+  }
   if (loading) {
     return (
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:p-8">
@@ -993,10 +1007,10 @@ export default function Cabinet() {
                 aria-hidden="true"
                 className="h-7 w-7 shrink-0 object-contain opacity-72 grayscale brightness-[1.62] contrast-[.8] drop-shadow-[0_0_6px_rgba(255,177,167,.08)]"
               />
-              Cabinet · quiet records
+              Работа · доски и заметки
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Cabinet
+              Планирование
             </h1>
             <p className="cabinet-hero-copy mt-2 max-w-2xl text-sm leading-6 text-white/52 sm:mt-3">
               <span className="sm:hidden">Reflections, useful tools, and notes for your next return.</span>
@@ -1036,17 +1050,7 @@ export default function Cabinet() {
         </div>
       </header>
 
-      <section id="learning-sprints" className="space-y-4" aria-labelledby="learning-sprints-title">
-        <h2 id="learning-sprints-title" className="text-xl font-bold text-white">Учебные спринты</h2>
-        <MlServicesSprintCard preview={preview} />
-        <LinearModelsSprintCard />
-        <div className="learning-resource">
-          <a href="https://nareshka.ru/hub" target="_blank" rel="noopener noreferrer">Нарешка <ExternalLink size={14} aria-hidden="true" /></a>
-          <span>Теория ML, короткие вопросы и повторение между занятиями.</span>
-          <a href="https://nareshka.ru/fire/hub/ml-theory" target="_blank" rel="noopener noreferrer">ML теория <ExternalLink size={14} aria-hidden="true" /></a>
-        </div>
-        {new URLSearchParams(location.search).has("sprint") && <LinearModelsSprint />}
-      </section>
+      <StudyLink href={preview?"/reflections?preview":"/reflections"} className="inline-flex min-h-11 items-center text-[#99e4d4]">← Cabinet</StudyLink>
       <section className="grid gap-5 lg:grid-cols-[minmax(0,1.42fr)_minmax(18rem,.78fr)]">
         <div className="signal-surface overflow-hidden rounded-3xl border border-white/[.08] bg-[#0c1119]/92">
           <div className="relative isolate overflow-hidden flex items-start justify-between gap-4 border-b border-white/[.06] p-6 md:p-7">
