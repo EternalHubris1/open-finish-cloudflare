@@ -83,8 +83,9 @@ export function LineGame({ preview, expanded=false }: { preview: boolean; expand
   return (
     <details className="line-game" open={expanded||undefined}>
       <summary>
-        Тренажёр · Попади в прогноз · занятие 3 {due && "· пора повторить"}
+        {expanded?"Линейная регрессия":"Тренажёр · Прогноз по двум точкам"} {due && "· пора повторить"}
       </summary>
+      <p>Прямая проходит через A и B. Найди наклон и смещение, затем рассчитай прогноз для x на пунктирной линии. На последнем шаге сравни его с наблюдением.</p>
       <div className="line-grid">
         <div>
           <svg
@@ -160,6 +161,7 @@ export function LineGame({ preview, expanded=false }: { preview: boolean; expand
             <label>
               {question}
               <input
+                placeholder="Введи число"
                 type="number"
                 step="any"
                 required

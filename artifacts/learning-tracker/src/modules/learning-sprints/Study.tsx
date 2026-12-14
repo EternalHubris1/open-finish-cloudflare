@@ -1,6 +1,13 @@
 import { Link, useLocation, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import {
+  BrainCircuit,
+  Braces,
+  Table2,
+  Sigma,
+  CalendarRange,
+  ChevronRight,
+  BookOpen,
   ArrowUpRight,
   ArrowRight,
   CheckCircle2,
@@ -75,7 +82,9 @@ export default function Study() {
     route + (preview ? (route.includes("?") ? "&preview" : "?preview") : "");
   const go = (id: string) => url("/algorithms/data?task=" + id);
   return (
-    <div className="learning-sprint-room study">
+    <div
+      className={"learning-sprint-room study" + (home ? " practice-home" : "")}
+    >
       <header className="lab-head">
         {!home && (
           <Link className="lab-back" href={url("/algorithms")}>
@@ -84,7 +93,7 @@ export default function Study() {
         )}
         <h1>
           {game
-            ? "Попади в прогноз"
+            ? "Прогноз по двум точкам"
             : ds
               ? "Data Science и ML"
               : browse
@@ -94,55 +103,142 @@ export default function Study() {
                   : "Practice Lab"}
         </h1>
         {home && (
-          <Link className="lab-back" href={url("/algorithms/due")}>
+          <Link
+            className="lab-back review-action"
+            href={url("/algorithms/due")}
+          >
             <RotateCcw size={16} />
             Повторение
           </Link>
         )}
       </header>
       {home ? (
-        <section className="practice-list">
-          {[
-            ["/learn/ds", "DS и ML", "Карта навыков и короткая практика"],
-            ["/algorithms/path", "Алгоритмы", "Паттерны и задачи на Python"],
-            [
-              "/algorithms/data",
-              "Анализ данных",
-              "pandas, NumPy и кейсы Colab",
-            ],
-            ["/algorithms/math", "Математика", "Задачи из занятий"],
-            ["/learn/sprints", "Спринты", "Линейные модели и ML-сервисы"],
-          ].map(([route, label, detail]) => (
-            <Link className="study-row" key={route} href={url(route)}>
-              <strong>{label}</strong>
-              <small>{detail}</small>
-              <ArrowRight size={16} />
-            </Link>
-          ))}
-          <details>
-            <summary>Тренажёры</summary>
-            <Link className="study-row" href={url("/learn/predict")}>
-              Попади в прогноз <ArrowRight size={16} />
+        <div className="practice-list">
+          <section className="lab-subjects" aria-label="Направления">
+            {(
+              [
+                [
+                  "/learn/ds",
+                  "DS и ML",
+                  "Модели, метрики и поиск",
+                  BrainCircuit,
+                ],
+                ["/algorithms/path", "Алгоритмы", "Задачи на Python", Braces],
+                [
+                  "/algorithms/data",
+                  "Анализ данных",
+                  "pandas, NumPy и Colab",
+                  Table2,
+                ],
+                [
+                  "/algorithms/math",
+                  "Математика",
+                  "Вычисления и самопроверка",
+                  Sigma,
+                ],
+                [
+                  "/learn/sprints",
+                  "Спринты",
+                  "Линейные модели и ML-сервисы",
+                  CalendarRange,
+                ],
+              ] as const
+            ).map(([route, label, detail, Icon]) => (
+              <Link key={route} href={url(route)} className="lab-subject">
+                <Icon aria-hidden="true" size={21} />
+                <span>
+                  <strong>{label}</strong>
+                  <small>{detail}</small>
+                </span>
+                <ChevronRight size={17} aria-hidden="true" />
+              </Link>
+            ))}
+          </section>
+          <section className="lab-exercises" aria-label="Тренажёры">
+            <Link className="lab-exercise" href={url("/learn/predict")}>
+              <span className="exercise-meta">Регрессия · 4 шага</span>
+              <strong>Прогноз по двум точкам</strong>
+              <span>
+                Найди уравнение прямой, предскажи значение и вычисли квадрат
+                ошибки.
+              </span>
+              <span className="exercise-action">
+                Решить пример <ArrowRight size={16} />
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 106 86"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path
+                  d="M8 5V78H100 M8 54H99 M8 30H99 M38 6V78 M68 6V78 M98 6V78"
+                  opacity=".22"
+                />
+                <path d="M8 73 70 30" />
+                <path d="M70 30 98 11V78" strokeDasharray="4 4" />
+                <circle cx="25" cy="61" r="4" fill="currentColor" />
+                <circle cx="67" cy="32" r="4" fill="currentColor" />
+                <circle cx="98" cy="11" r="5" />
+              </svg>
             </Link>
             <Link
-              className="study-row"
+              className="lab-exercise"
               href={url(
                 "/reflections/sprints/ml-services?step=network&trace=1",
               )}
             >
-              Проследи запрос <ArrowRight size={16} />
+              <span className="exercise-meta">ML-сервисы · 3 сбоя</span>
+              <strong>Почему API не отвечает?</strong>
+              <span>
+                Пройди путь запроса и определи, где ошибка — в имени сервиса,
+                порте или данных.
+              </span>
+              <span className="exercise-action">
+                Найти сбой <ArrowRight size={16} />
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 106 86"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path
+                  d="M12 43H35Q43 43 43 35V23Q43 15 51 15H94 M35 43Q43 43 43 51V63Q43 71 51 71H94"
+                  opacity=".6"
+                  strokeDasharray="4 3"
+                />
+                <rect
+                  x="3"
+                  y="34"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  fill="#28232a"
+                />
+                <circle cx="43" cy="43" r="4" fill="currentColor" />
+                <circle cx="91" cy="15" r="11" fill="#28232a" />
+                <path d="M86 10l10 10M96 10 86 20" />
+                <rect
+                  x="80"
+                  y="62"
+                  width="22"
+                  height="18"
+                  rx="4"
+                  fill="#28232a"
+                />
+                <path d="M85 71h12" />
+              </svg>
             </Link>
-            <a
-              className="study-row"
-              href="https://agx.cool/#/gamehub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GameHub · Big-O Warehouse <ArrowUpRight size={16} />
-            </a>
-          </details>
+          </section>
           <details open={course || undefined}>
-            <summary>Курсы и ссылки</summary>
+            <summary>
+              <BookOpen size={17} aria-hidden="true" />
+              Курсы и ссылки
+              <ChevronRight size={16} aria-hidden="true" />
+            </summary>
             <a
               className="study-row"
               href={sources.systemDesign}
@@ -175,7 +271,7 @@ export default function Study() {
               Другие материалы <ArrowRight size={16} />
             </Link>
           </details>
-        </section>
+        </div>
       ) : game ? (
         <div className="math-sprint">
           <LineGame preview={preview} expanded />
