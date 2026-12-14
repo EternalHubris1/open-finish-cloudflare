@@ -913,10 +913,10 @@ function Timeline({
                   <CalendarClock className="h-3.5 w-3.5" /> Deadline signal
                 </div>
                 <Link
-                  href="/reflections"
+                  href="/alerts"
                   className="signal-button flex items-center gap-1 text-[9px] font-bold uppercase tracking-[.13em] text-white/35 hover:text-white"
                 >
-                  Open cabinet <ArrowUpRight className="h-3 w-3" />
+                  Планирование <ArrowUpRight className="h-3 w-3" />
                 </Link>
               </div>
               <div className="mt-3 space-y-2">

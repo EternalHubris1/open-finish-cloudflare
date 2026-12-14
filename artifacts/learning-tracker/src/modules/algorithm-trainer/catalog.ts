@@ -1,5 +1,6 @@
 import { russianTitles } from "./russian.ts";
 import { dataDrills } from "./data-drills.ts";
+import { dsTasks } from "./ds-practice.ts";
 import { adaptations } from "./adaptations.ts";
 export type TestCase = { args: unknown[]; expected: unknown };
 export type Problem = {
@@ -461,6 +462,7 @@ const reportedInterviews: Problem[] = [
 export const catalog: Problem[] = [
   ...drills,
   ...dataDrills,
+  ...dsTasks,
   ...reportedInterviews,
   ...sourceRows.split("\n").map((line) => {
     const [topic, difficulty, slug] = line.split("|");

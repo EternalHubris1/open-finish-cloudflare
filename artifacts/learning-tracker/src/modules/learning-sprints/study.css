@@ -1,0 +1,152 @@
+.study {
+  color: #eaf4f5;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.study > header,
+.study > section {
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid #33514e;
+  border-radius: 20px;
+  background: #0d1720f5 center 48% / cover;
+}
+.study h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin: 8px 0;
+}
+.study h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.study p,
+.study small,
+.study-status {
+  color: #b4c6cf;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.study small {
+  display: block;
+  font-size: 13px;
+  margin: 4px 0;
+}
+.study header p {
+  max-width: 48ch;
+  color: #e3eaed;
+}
+.study a,
+.study button {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.study :is(a, button):focus-visible {
+  outline: 2px solid #ffc268;
+  outline-offset: 3px;
+}
+.study nav,
+.study-links,
+.study-status {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.study nav {
+  gap: 6px;
+}
+.study nav a,
+.study-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.study nav a {
+  padding: 8px 14px;
+  border: 1px solid #48645f;
+  border-radius: 24px;
+  background: #0b141be6;
+}
+.study nav a[aria-current] {
+  background: #99e4d4;
+  color: #101e29;
+  font-weight: 600;
+}
+.study-status progress {
+  width: min(190px, 100%);
+  accent-color: #99e4d4;
+  height: 8px;
+}
+.study-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.study-picks a {
+  padding: 14px;
+  background: #12292b;
+  border-radius: 14px;
+  border: 1px solid #2d514c;
+}
+.study-picks strong,
+.study-row,
+.study-row > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.study-row {
+  border-bottom: 1px solid #ffffff1a;
+  padding: 14px 0;
+}
+.study-row > span:last-child {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  color: #99e4d4;
+  font-size: 14px;
+}
+.study svg {
+  flex-shrink: 0;
+}
+.study-row:last-child {
+  border: 0;
+}
+.study-tag,
+.study-links a,
+.study button,
+.study-picks small {
+  color: #99e4d4;
+}
+.study-tag {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.study :is(.study-row, .study-picks a, nav a, .study-links a):hover {
+  background: #234244;
+  color: white;
+}
+.study :is(a, button):active {
+  opacity: 0.8;
+}
+@media (max-width: 540px) {
+  .study-row {
+    flex-wrap: wrap;
+  }
+  .study nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .study nav a {
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  .study > header {
+    background-position: 62% center;
+  }
+}

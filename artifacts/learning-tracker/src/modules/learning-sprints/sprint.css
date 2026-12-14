@@ -1,3 +1,34 @@
+.math-sprint .line-game {
+  margin: 0 clamp(16px, 3vw, 28px) 12px;
+  color: #b8f1e5;
+}
+.line-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 16px;
+}
+.line-grid svg {
+  width: 100%;
+  max-height: 232px;
+  background: #101e29;
+  border-radius: 12px;
+}
+.line-grid label, .line-grid input {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+}
+.line-grid button {
+  margin: 0 8px 8px 0;
+}
+.math-sprint .line-grid button[type="submit"] {
+  color: #101e29;
+  background: #8be1d4;
+}
+.math-sprint .line-grid button:hover { border-color: #ffc268; }
+.math-sprint .line-grid button:active { transform: scale(.98); }
 .math-sprint {
   border: 1px solid #8be1d424;
   border-radius: 24px;

@@ -4,6 +4,7 @@ const docker = 'https://docs.docker.com/';
 const cisco = 'https://tutorials.ptnetacad.net/help/default/';
 
 export const sources = {
+  systemDesign: 'https://designed-to-scale.vercel.app/',
   catalog: 'https://dataenglab.com/labs/',
   evidently: 'https://www.evidentlyai.com/ml-observability-course',
   simulation: cisco + 'mode_simulation.htm',

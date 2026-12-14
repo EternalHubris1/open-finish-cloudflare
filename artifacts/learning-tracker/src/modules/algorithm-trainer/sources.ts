@@ -1,3 +1,4 @@
+import {dsTasks,references} from "./ds-practice.ts";
 import type { Problem } from "./catalog.ts";
 
 export type LearningSource = {
@@ -49,6 +50,15 @@ export const learningSources: LearningSource[] = [
     kind: "practice",
     detail:
       "Ориентир для покрытия паттернов, не свидетельство конкретного интервью. Наш порядок и объяснения самостоятельные.",
+  },
+  ...references.map(ref=>({...ref,kind:"practice" as const,detail:"Материал для практики DS и ML · "+ref.reviewedAt})),
+  {
+    id: "gamehub",
+    title: "Game-Anything · GameHub → Big-O Warehouse",
+    url: "https://agx.cool/#/gamehub",
+    kind: "practice",
+    detail:
+      "Найди Big-O Warehouse. Сравни число сравнений на отсортированном и перемешанном вводе одного размера. Объясни, почему результат меняется.",
   },
   {
     id: "patterns",
@@ -142,6 +152,12 @@ export const recruiterSlugs = [
   "best-time-to-buy-and-sell-stock-with-cooldown",
 ];
 export function provenance(problem: Problem) {
+  const exercise=dsTasks.find(t=>t.id===problem.id);
+  if(exercise) return {
+    label: exercise.kind==="adaptation" ? learningSource(exercise.sourceId!).title+" · адаптация" : "EternalDojo · авторская задача",
+    detail: exercise.kind==="adaptation" ? "Условия адаптированы под solve. Тесты проверяют результат, способ вычисления проверь самостоятельно." : "Условие и данные составлены для Dojo. Ссылки ведут к материалам по теме.",
+    sources:exercise.sourceId?[learningSource(exercise.sourceId)]:[],
+  };
   if (problem.id.startsWith("custom-"))
     return {
       label: "Личная задача",

@@ -286,7 +286,7 @@ export const learningBlocks: LearningBlock[] = [
     phase: "04 · Оптимизация состояния",
     prerequisites: ["pointers", "greedy"],
     topics: ["Intervals"],
-    sources: ["recruiter-list", "patterns"],
+    sources: ["recruiter-list", "patterns", "gamehub"],
     outcome: "Свести пересечения к проходу по сортированным границам.",
     cue: "Расписания, объединение отрезков, конфликты и покрытие.",
     invariant:

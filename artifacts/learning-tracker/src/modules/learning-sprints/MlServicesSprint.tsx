@@ -177,6 +177,12 @@ export default function MlServicesSprint() {
     requestAnimationFrame(() => heading.current?.focus());
   };
 
+  if(active.simulator && search.get("trace")==="1")return <div className="ml-room">
+    <a className="learning-sprint-back" href={"/algorithms"+(search.has("preview")?"?preview":"")}>← Practice Lab</a>
+    <RequestTrace progress={progress} complete={(id)=>changeProgress(id,true)}/>
+    <p role="status">{saveError?"Не удалось сохранить в браузере": "Пройдено сценариев · "+faults.filter(f=>progress.has(f.id)).length+" / "+faults.length}</p>
+    <a className="learning-sprint-back" href={mlSprintPath+"?step=network"+(search.has("preview")?"&preview":"")}>К занятию о сетях →</a>
+  </div>;
   return <div className="ml-room">
       <SprintPageHeader
         title={mlServices.title}
@@ -255,6 +261,7 @@ export default function MlServicesSprint() {
     </div>
     <footer className="ml-resource-footer">
       <Activity size={17} aria-hidden="true" /> Дополнительные материалы
+      <Source href={sources.systemDesign}>Designed to Scale · интерактивные схемы систем</Source>
       <Source href={sources.catalog}>Лабы DataEngLab</Source>
       <Source href={sources.evidently}>Курс Evidently</Source>
     </footer>

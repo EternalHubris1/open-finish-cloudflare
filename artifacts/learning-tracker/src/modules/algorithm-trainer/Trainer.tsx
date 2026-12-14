@@ -51,30 +51,7 @@ import {
 const preview =
   import.meta.env.DEV && new URLSearchParams(location.search).has("preview");
 const queryKey = ["algorithm-trainer", preview];
-const previewStorageKey = "design-preview-practicum-v1";
-function previewRecords(): PracticeRecord[] {
-  try {
-    return JSON.parse(sessionStorage.getItem(previewStorageKey) ?? "[]");
-  } catch {
-    return [];
-  }
-}
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/algorithm-trainer${path}`, {
-    ...init,
-    headers: { "Content-Type": "application/json" },
-  });
-  if (response.status === 401)
-    window.dispatchEvent(new Event("auth:unauthorized"));
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new Error(
-      body?.error ??
-        "Progress is unavailable. Keep your draft, export it and retry.",
-    );
-  }
-  return response.json();
-}
+import {practiceOptions,previewStorageKey,request} from "./practice-query";
 function download(value: unknown, name: string) {
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
@@ -347,7 +324,10 @@ function Workspace({
           автоматическая оценка освоения.
         </p>
       ) : (
+        <>
+        {problem.id.startsWith("dojo-ds-") && <Link className="practice-back" href={preview?"/learn/ds?preview":"/learn/ds"}>← Карта навыков DS и ML</Link>}
         <SourceNote problem={activeProblem} />
+        </>
       )}
       {activeProblem.manual && (
         <a href={lessonHref(activeProblem.lessonNumber ?? 13, preview)}>
@@ -785,12 +765,7 @@ function Workspace({
 
 export default function AlgorithmTrainer({ initialTrack }: { initialTrack?: PracticeTrack }) {
   const cache = useQueryClient();
-  const records = useQuery<PracticeRecord[]>({
-    queryKey,
-    queryFn: ({ signal }) =>
-      preview ? Promise.resolve(previewRecords()) : request("", { signal }),
-    retry: false,
-  });
+  const records = useQuery(practiceOptions(preview));
   const requestedTask = new URLSearchParams(location.search).get("task");
   const [selected, setSelected] = useState(
     requestedTask ??
