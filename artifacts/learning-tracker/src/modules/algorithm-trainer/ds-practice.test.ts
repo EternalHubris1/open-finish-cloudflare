@@ -28,7 +28,7 @@ function record(
     },
   };
 }
-test("DS track is acyclic with two attributed adaptations and eight original tasks", () => {
+test("DS track is acyclic with two attributed adaptations and twelve original tasks", () => {
   const seen = new Set<string>();
   for (const t of dsTasks) {
     assert.equal(t.track, "data");
@@ -53,7 +53,7 @@ test("DS track is acyclic with two attributed adaptations and eight original tas
       );
     seen.add(t.id);
   }
-  assert.equal(seen.size, 10);
+  assert.equal(seen.size, 14);
   assert.equal(dsTasks.filter((t) => t.sourceId === "nareshka").length, 2);
 });
 test("short session limits backlog, respects prerequisites and never upgrades a parent", () => {

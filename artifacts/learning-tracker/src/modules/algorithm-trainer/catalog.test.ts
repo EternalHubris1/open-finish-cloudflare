@@ -22,7 +22,7 @@ import {
   type PracticeRecord,
 } from "../../../../../modules/algorithm-trainer/model.ts";
 test("catalog has stable unique IDs, 159 LeetCode references, 5 candidate reports and original exercises", () => {
-  assert.equal(catalog.length, 192);
+  assert.equal(catalog.length, 196);
   assert.equal(catalog.filter((item) => item.id.startsWith("lc-")).length, 159);
   assert.equal(
     catalog.filter((item) => item.id.startsWith("dojo-interview-")).length,

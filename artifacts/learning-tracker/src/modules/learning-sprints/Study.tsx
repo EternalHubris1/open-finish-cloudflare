@@ -17,7 +17,7 @@ import { practiceOptions } from "../algorithm-trainer/practice-query";
 import SystemDesign from "./SystemDesign";
 import { LineGame } from "./LineGame";
 import { sources } from "./ml-services";
-import { Network, Gamepad2, ChartSpline, Blocks } from "lucide-react";
+
 import "./study.css";
 import "./lab.css";
 
@@ -65,10 +65,10 @@ export default function Study() {
   const game = path === "/learn/predict";
   const sprints =
     path === "/learn/sprints" || path === "/reflections" || path === "/learn";
-  const home = !course && !game && !browse && !ds && !sprints;
+  const home = !game && !browse && !ds && !sprints;
   const records = useQuery({
     ...practiceOptions(preview),
-    enabled: home || ds,
+    enabled: ds,
   });
   const { items, picks, done } = planSession(records.data ?? []);
   const url = (route: string) =>
@@ -83,99 +83,99 @@ export default function Study() {
           </Link>
         )}
         <h1>
-          {course
-            ? "System Design"
-            : game
-              ? "Попади в прогноз"
-              : ds
-                ? "Data Science и ML"
-                : browse
-                  ? "Материалы"
-                  : sprints
-                    ? "Учебные спринты"
-                    : "Practice Lab"}
+          {game
+            ? "Попади в прогноз"
+            : ds
+              ? "Data Science и ML"
+              : browse
+                ? "Материалы"
+                : sprints
+                  ? "Учебные спринты"
+                  : "Practice Lab"}
         </h1>
         {home && (
-          <nav aria-label="Учебные страницы">
-            {[
-              ["/learn/sprints", "Спринты"],
-              ["/learn/ds", "DS и ML"],
-              ["/algorithms/due", "Повторение"],
-              ["/learn/resources", "Материалы"],
-            ].map(([route, label]) => (
-              <Link key={route} href={url(route)}>
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <Link className="lab-back" href={url("/algorithms/due")}>
+            <RotateCcw size={16} />
+            Повторение
+          </Link>
         )}
       </header>
-      {home && (
-        <>
-          <div className="lab-launch">
-            <div>
-              <Network />
-              <div>
-                <Link href={url("/learn/system-design")}>System Design</Link>
-                <small>Designed to Scale · 40 уроков</small>
-              </div>
-              <a
-                href={sources.systemDesign}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Курс <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div>
-              <ChartSpline />
-              <div>
-                <Link href={url("/learn/predict")}>Попади в прогноз</Link>
-                <small>График · 4 шага без подсказок</small>
-              </div>
-            </div>
-            <div>
-              <Blocks />
-              <div>
-                <Link
-                  href={url(
-                    "/reflections/sprints/ml-services?step=network&trace=1",
-                  )}
-                >
-                  Проследи запрос
-                </Link>
-                <small>Симулятор · найди сбой в сети</small>
-              </div>
-            </div>
-            <div>
-              <Gamepad2 />
-              <div>
-                <a
-                  href="https://agx.cool/#/gamehub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GameHub <ArrowUpRight size={15} />
-                </a>
-                <small>Игры · Big-O Warehouse и другие</small>
-              </div>
-            </div>
-          </div>
-          <nav className="lab-topics" aria-label="Задачи по темам">
-            {[
-              ["path", "Алгоритмы"],
-              ["data", "Python и данные"],
-              ["math", "Математика"],
-            ].map(([id, label]) => (
-              <Link key={id} href={url("/algorithms/" + id)}>
-                {label} <ArrowRight size={14} />
-              </Link>
-            ))}
-          </nav>
-        </>
-      )}
-      {course ? (
-        <SystemDesign preview={preview} />
+      {home ? (
+        <section className="practice-list">
+          {[
+            ["/learn/ds", "DS и ML", "Карта навыков и короткая практика"],
+            ["/algorithms/path", "Алгоритмы", "Паттерны и задачи на Python"],
+            [
+              "/algorithms/data",
+              "Анализ данных",
+              "pandas, NumPy и кейсы Colab",
+            ],
+            ["/algorithms/math", "Математика", "Задачи из занятий"],
+            ["/learn/sprints", "Спринты", "Линейные модели и ML-сервисы"],
+          ].map(([route, label, detail]) => (
+            <Link className="study-row" key={route} href={url(route)}>
+              <strong>{label}</strong>
+              <small>{detail}</small>
+              <ArrowRight size={16} />
+            </Link>
+          ))}
+          <details>
+            <summary>Тренажёры</summary>
+            <Link className="study-row" href={url("/learn/predict")}>
+              Попади в прогноз <ArrowRight size={16} />
+            </Link>
+            <Link
+              className="study-row"
+              href={url(
+                "/reflections/sprints/ml-services?step=network&trace=1",
+              )}
+            >
+              Проследи запрос <ArrowRight size={16} />
+            </Link>
+            <a
+              className="study-row"
+              href="https://agx.cool/#/gamehub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GameHub · Big-O Warehouse <ArrowUpRight size={16} />
+            </a>
+          </details>
+          <details open={course || undefined}>
+            <summary>Курсы и ссылки</summary>
+            <a
+              className="study-row"
+              href={sources.systemDesign}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              System Design · Designed to Scale <ArrowUpRight size={16} />
+            </a>
+            <details open={course || undefined}>
+              <summary>Мои отметки по System Design</summary>
+              <SystemDesign preview={preview} />
+            </details>
+            <a
+              className="study-row"
+              href="https://nareshka.ru/roadmaps/ml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Нарешка · карта ML <ArrowUpRight size={16} />
+            </a>
+            <a
+              className="study-row"
+              href="https://nareshka.ru/math-roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Нарешка · математика ML <ArrowUpRight size={16} />
+            </a>
+            <Link className="study-row" href={url("/learn/resources")}>
+              Другие материалы <ArrowRight size={16} />
+            </Link>
+          </details>
+        </section>
       ) : game ? (
         <div className="math-sprint">
           <LineGame preview={preview} expanded />

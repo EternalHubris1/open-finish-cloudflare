@@ -30,7 +30,23 @@ def fit(x, y):
     return np.linalg.lstsq(X, y, rcond=None)[0].round(6).tolist()
 
 
+def slice_error(rows):
+    groups = sorted(set(r[0] for r in rows))
+    def score(g):
+        return np.mean([abs(y-p) for name,y,p in rows if name == g])
+    return max(groups,key=score) if groups else None
+
+
+def abstain(scores, correct, threshold):
+    chosen = [ok for score,ok in zip(scores,correct) if score >= threshold]
+    return [round(len(chosen)/(len(scores) or 1),6), round(sum(chosen)/(len(chosen) or 1),6)]
+
+
 checks = {
+    "step": lambda x,y,w,rate: round(float(w-2*rate*np.mean((w*np.array(x)-y)*x)),6),
+    "slice": slice_error,
+    "hit": lambda ranks,answers,k: round(sum(a in r[:k] for r,a in zip(ranks,answers))/(len(ranks) or 1),6),
+    "abstain": abstain,
     "dot": dot,
     "cos": lambda a, b: round(cos(a, b), 6),
     "rank": lambda q, xs: max(range(len(xs)), key=lambda i: cos(q, xs[i])),
