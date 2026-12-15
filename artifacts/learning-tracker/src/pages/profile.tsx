@@ -224,10 +224,10 @@ export default function Settings() {
       <div className="flex items-end justify-between border-b border-white/10 pb-6">
         <div>
           <h1 className="text-4xl md:text-5xl font-bold mb-2 text-white tracking-tight">
-            Settings
+            Настройки
           </h1>
           <p className="text-red-400/80 font-bold uppercase tracking-widest text-[10px]">
-            Eternal Dodjo · personal controls
+            Личные настройки
           </p>
         </div>
       </div>
@@ -244,23 +244,22 @@ export default function Settings() {
             </span>
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#ff9a89]">
-                Dōjō atmosphere
+                Оформление
               </p>
               <h2
                 id="visual-effects-heading"
                 className="mt-1 text-lg font-semibold text-white"
               >
-                Visual effects
+                Визуальные эффекты
               </h2>
               <p className="mt-1 max-w-xl text-sm leading-6 text-white/48">
-                Keep the fog, leaves, gentle borders, and status-icon ambience
-                moving through the workspace.
+                Анимация фона, листьев и значков.
               </p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[.07] bg-black/10 px-3 py-2">
             <span className="text-[9px] font-bold uppercase tracking-[.15em] text-white/42">
-              {visualEffectsEnabled ? "On" : "Off"}
+              {visualEffectsEnabled ? "Вкл" : "Выкл"}
             </span>
             <Switch
               aria-label="Toggle visual effects"
@@ -280,10 +279,10 @@ export default function Settings() {
               id="services-heading"
               className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40"
             >
-              Services
+              Сервисы
             </h2>
             <p className="mt-1 text-xs text-white/34">
-              Keep external tools at the edge of the practice, never in its way.
+              Внешние инструменты
             </p>
           </div>
         </div>
@@ -297,22 +296,21 @@ export default function Settings() {
                   <GitBranch className="h-5 w-5" />
                 </span>
                 <span className="rounded-full border border-[#ffc268]/22 bg-[#ffc268]/[.07] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[.15em] text-[#ffc268]/80">
-                  Prepared
+                  В планах
                 </span>
               </div>
               <p className="mt-5 text-[9px] font-bold uppercase tracking-[.2em] text-[#ff9a89]">
                 GitHub
               </p>
               <h3 className="mt-1 text-lg font-semibold text-white">
-                Project signals
+                Проекты
               </h3>
               <p className="mt-2 max-w-md text-sm leading-6 text-white/48">
-                A quiet home for repository evidence. A commit or pull request
-                will only return to a direction when you choose to keep it.
+                Ссылки на коммиты и запросы на слияние.
               </p>
               <div className="mt-5 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.15em] text-white/34">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#ffb1a7]/70" />
-                No sync is running
+                Синхронизация выключена
               </div>
             </div>
           </article>
@@ -325,21 +323,20 @@ export default function Settings() {
                   <ListTodo className="h-5 w-5" />
                 </span>
                 <span className="rounded-full border border-white/[.09] bg-white/[.035] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[.15em] text-white/40">
-                  Next candidate
+                  В планах
                 </span>
               </div>
               <p className="mt-5 text-[9px] font-bold uppercase tracking-[.2em] text-[#9de1d2]/76">
                 Vikunja
               </p>
               <h3 className="mt-1 text-lg font-semibold text-white">
-                Planner, when needed
+                Планировщик
               </h3>
               <p className="mt-2 max-w-md text-sm leading-6 text-white/48">
-                A future place for a single next continuation — without turning
-                planned tasks into finished practice.
+                Планирование задач к следующему занятию.
               </p>
               <div className="mt-5 text-[9px] font-bold uppercase tracking-[.15em] text-white/30">
-                Connection stays off until you invite it
+                Подключение отключено
               </div>
             </div>
           </article>
@@ -353,10 +350,10 @@ export default function Settings() {
               </span>
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#ffc268]/78">
-                  Pinned launchers
+                  Быстрые ссылки
                 </p>
                 <p className="mt-1 text-sm leading-5 text-white/46">
-                  Keep one useful page at hand without creating a full sync.
+                  Закрепи нужную страницу.
                 </p>
               </div>
             </div>
@@ -371,7 +368,7 @@ export default function Settings() {
               ) : (
                 <Plus className="mr-2 h-3.5 w-3.5" />
               )}
-              {launcherFormOpen ? "Close" : "Pin a link"}
+              {launcherFormOpen ? "Закрыть" : "Закрепить ссылку"}
             </Button>
           </div>
 
@@ -388,9 +385,9 @@ export default function Settings() {
                   htmlFor="pinned-launcher-title"
                   className="text-[9px] font-bold uppercase tracking-[.14em] text-white/40"
                 >
-                  Name{" "}
+                  Название{" "}
                   <span className="normal-case tracking-normal">
-                    (optional)
+                    (необязательно)
                   </span>
                 </Label>
                 <Input
@@ -407,7 +404,7 @@ export default function Settings() {
                   htmlFor="pinned-launcher-url"
                   className="text-[9px] font-bold uppercase tracking-[.14em] text-white/40"
                 >
-                  Page address
+                  Адрес страницы
                 </Label>
                 <Input
                   id="pinned-launcher-url"
@@ -423,7 +420,7 @@ export default function Settings() {
                 type="submit"
                 className="signal-button h-11 rounded-xl bg-[#ffc268] px-4 text-[9px] font-bold uppercase tracking-[.14em] text-[#251510] hover:bg-[#ffd18a]"
               >
-                <Pin className="mr-2 h-3.5 w-3.5" /> Save
+                <Pin className="mr-2 h-3.5 w-3.5" /> Сохранить
               </Button>
             </form>
           )}
@@ -469,12 +466,11 @@ export default function Settings() {
           ) : (
             <div className="flex items-center gap-3 p-5 text-sm text-white/38">
               <Link2 className="h-4 w-4 shrink-0 text-white/24" />
-              Pin a frequently used page, such as a Stepik lesson or project
-              board.
+              Например, урок на Stepik или доску проекта.
             </div>
           )}
           <p className="border-t border-white/[.06] px-5 py-3 text-[9px] font-bold uppercase tracking-[.12em] text-white/24">
-            Stored in this browser · no external account connection or sync
+            Хранится в этом браузере без синхронизации.
           </p>
         </section>
       </section>
@@ -486,7 +482,7 @@ export default function Settings() {
             id="personal-profile-heading"
             className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40"
           >
-            Personal profile
+            Профиль
           </h2>
         </div>
         <div className="bg-[rgba(10,15,23,.92)] backdrop-blur-xl border border-white/10 rounded-3xl p-10 shadow-2xl relative overflow-hidden">
@@ -510,13 +506,13 @@ export default function Settings() {
                       htmlFor="username"
                       className="text-[10px] uppercase tracking-widest font-bold text-white/40"
                     >
-                      Username
+                      Имя
                     </Label>
                     <Input
                       id="username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="Your name"
+                      placeholder="Твоё имя"
                       className="rounded-2xl h-12 text-xl border-white/10 bg-white/5 mt-2 text-white backdrop-blur-xl focus-visible:ring-red-500"
                       data-testid="input-username"
                     />
@@ -526,7 +522,7 @@ export default function Settings() {
                       htmlFor="bio"
                       className="text-[10px] uppercase tracking-widest font-bold text-white/40"
                     >
-                      Bio
+                      О себе
                     </Label>
                     <Textarea
                       id="bio"
@@ -545,7 +541,7 @@ export default function Settings() {
                       className="rounded-2xl px-8 uppercase tracking-wider text-[11px] font-bold bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white shadow-lg hover:shadow-red-500/25 border-0 hover:scale-[1.02] active:scale-[0.98]"
                       data-testid="button-save"
                     >
-                      {updateProfile.isPending ? "Saving..." : "Save Changes"}
+                      {updateProfile.isPending ? "Saving..." : "Сохранить"}
                     </Button>
                     <Button
                       variant="outline"
@@ -553,7 +549,7 @@ export default function Settings() {
                       className="rounded-2xl px-8 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 text-white backdrop-blur-xl"
                       data-testid="button-cancel"
                     >
-                      Cancel
+                      Отмена
                     </Button>
                   </div>
                 </div>
@@ -570,7 +566,7 @@ export default function Settings() {
                         </p>
                       ) : (
                         <p className="text-sm text-white/30 border-l-2 border-white/10 pl-5 py-1 font-medium">
-                          No bio yet
+                          Описание не заполнено
                         </p>
                       )}
                     </div>
@@ -580,14 +576,14 @@ export default function Settings() {
                       className="rounded-2xl px-6 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 backdrop-blur-xl text-white/70 hover:text-white"
                       data-testid="button-edit-profile"
                     >
-                      Edit
+                      Изменить
                     </Button>
                   </div>
                   <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-white/40 mt-8">
                     <Calendar className="w-4 h-4" />
                     <span>
-                      Joined{" "}
-                      {format(new Date(profile.createdAt), "MMMM d, yyyy")}
+                      Дата регистрации{" "}
+                      {format(new Date(profile.createdAt), "d MMMM yyyy")}
                     </span>
                   </div>
                 </div>

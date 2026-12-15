@@ -49,17 +49,17 @@ const TELEMETRY_SLICES: Record<
   { label: string; description: string; unit: "minutes" | "count" }
 > = {
   volume: {
-    label: "Volume",
+    label: "Время",
     description: "Recorded minutes on each day",
     unit: "minutes",
   },
   sessions: {
-    label: "Sessions",
+    label: "Занятия",
     description: "Number of recorded returns",
     unit: "count",
   },
   longest: {
-    label: "Longest return",
+    label: "Самое долгое занятие",
     description: "Largest single session on each day",
     unit: "minutes",
   },
@@ -69,16 +69,16 @@ const AGGREGATION_METRICS: Record<
   AggregationMetric,
   { label: string; color: string }
 > = {
-  practice: { label: "Practice", color: "#ff8b7c" },
-  sport: { label: "Sport", color: "#62bca8" },
-  combined: { label: "Combined", color: "#ffc268" },
+  practice: { label: "Практика", color: "#ff8b7c" },
+  sport: { label: "Спорт", color: "#62bca8" },
+  combined: { label: "Вместе", color: "#ffc268" },
 };
 
 const PERIOD_LABELS: Record<Period, string> = {
-  week: "Week",
-  "30days": "30 days",
-  month: "Calendar month",
-  "12weeks": "12 weeks",
+  week: "Неделя",
+  "30days": "30 дней",
+  month: "Месяц",
+  "12weeks": "12 недель",
 };
 
 const ACTIVITY_SIGNAL_COLORS = [
@@ -104,9 +104,9 @@ function activityKey(id: number): string {
 function formatMinutes(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const remainder = minutes % 60;
-  if (hours === 0) return `${remainder}m`;
-  if (remainder === 0) return `${hours}h`;
-  return `${hours}h ${remainder}m`;
+  if (hours === 0) return `${remainder} мин`;
+  if (remainder === 0) return `${hours} ч`;
+  return `${hours} ч ${remainder} мин`;
 }
 
 function previewCalendar(start: string, end: string): CalendarDay[] {
@@ -499,7 +499,7 @@ export default function History() {
             }
             className="signal-button gap-2 rounded-2xl bg-[#e95448] text-white hover:bg-[#f26456]"
           >
-            <RefreshCw className="h-4 w-4" /> Retry
+            <RefreshCw className="h-4 w-4" /> Повторить
           </Button>
         </div>
       </div>
@@ -529,13 +529,13 @@ export default function History() {
               </span>
               <span className="history-orbit-beacon-needle" />
             </span>
-            Activity analytics
+            Аналитика
           </div>
           <h1 className="text-3xl font-semibold tracking-[-.035em] text-white md:text-4xl">
-            History
+            История
           </h1>
           <p className="mt-2 text-sm text-white/40">
-            See where your time went — every active day counts.
+            Выбери период или день, чтобы посмотреть занятия.
           </p>
         </div>
         <div className="history-period-tabs relative z-10 mt-4 flex w-fit max-w-full overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] p-1 xl:mt-0">
@@ -561,7 +561,7 @@ export default function History() {
             onClick={() => void calendarQuery.refetch()}
             className="gap-2 text-[#ffe0a5]"
           >
-            <RefreshCw className="h-4 w-4" /> Retry
+            <RefreshCw className="h-4 w-4" /> Повторить
           </Button>
         </div>
       )}
@@ -585,7 +585,7 @@ export default function History() {
         >
           <span>
             <span className="block text-[8px] font-bold uppercase tracking-[.18em] text-[#ffc268]">
-              Period analytics
+              За период
             </span>
             <span className="mt-1 block text-base font-semibold text-white">
               {metricConfig.label} · {formatMinutes(metricTotal)}
@@ -593,11 +593,10 @@ export default function History() {
           </span>
           <span className="flex shrink-0 items-center gap-2">
             <span className="rounded-full border border-white/[.08] bg-white/[.035] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[.12em] text-white/42">
-              {metricActiveDays} active{" "}
-              {metricActiveDays === 1 ? "day" : "days"}
+              Активных дней · {metricActiveDays}
             </span>
             <span className="history-disclosure-indicator flex items-center gap-2 rounded-xl border border-white/[.1] bg-white/[.035] px-2.5 py-1.5 text-[8px] font-bold uppercase tracking-[.12em] text-white/58">
-              <span>{analyticsOpen ? "Hide analytics" : "Open analytics"}</span>
+              <span>{analyticsOpen ? "Свернуть" : "Подробнее"}</span>
               <ChevronDown className="history-disclosure-chevron h-3.5 w-3.5" />
             </span>
           </span>
@@ -614,7 +613,7 @@ export default function History() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#ffc268]">
-                Period analytics
+                За период
               </p>
               <p className="mt-1 max-w-xl text-sm leading-6 text-white/42">
                 Switch the measure, compare it with the prior period, then open
@@ -649,7 +648,7 @@ export default function History() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[8px] font-bold uppercase tracking-[.16em] text-white/38">
-                    Instrument readout
+                    Статистика
                   </p>
                   <p className="mt-1 text-xs text-white/48">
                     Distinct statistical cuts for the selected measure — not
@@ -657,13 +656,13 @@ export default function History() {
                   </p>
                 </div>
                 <span className="rounded-full border border-white/[.08] bg-white/[.03] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[.12em] text-white/42">
-                  {metricActiveDays} active days
+                  {metricActiveDays} активных дней
                 </span>
               </div>
               <dl className="mt-5 grid gap-px overflow-hidden rounded-xl border border-white/[.07] bg-white/[.07] sm:grid-cols-2">
                 <div className="bg-[#0b111a]/92 p-4">
                   <dt className="text-[8px] font-bold uppercase tracking-[.14em] text-white/34">
-                    Avg. active day
+                    В среднем за активный день
                   </dt>
                   <dd className="mt-2 text-lg font-semibold tabular-nums text-white">
                     {formatMinutes(metricAverageReturn)}
@@ -671,7 +670,7 @@ export default function History() {
                 </div>
                 <div className="bg-[#0b111a]/92 p-4">
                   <dt className="text-[8px] font-bold uppercase tracking-[.14em] text-white/34">
-                    Longest quiet run
+                    Дней без занятий подряд
                   </dt>
                   <dd className="mt-2 text-lg font-semibold tabular-nums text-white">
                     {longestQuietRun}d
@@ -687,7 +686,7 @@ export default function History() {
                 </div>
                 <div className="bg-[#0b111a]/92 p-4">
                   <dt className="text-[8px] font-bold uppercase tracking-[.14em] text-white/34">
-                    Longest single session
+                    Самое долгое занятие
                   </dt>
                   <dd className="mt-2 text-lg font-semibold tabular-nums text-white">
                     {formatMinutes(longestSession)}
@@ -698,7 +697,7 @@ export default function History() {
 
             <aside className="history-telemetry-selected instrument-panel instrument-panel--readout rounded-2xl border border-[#ffc268]/16 p-5">
               <p className="text-[8px] font-bold uppercase tracking-[.16em] text-[#ffe0a5]/72">
-                Selected signal
+                Выбранный показатель
               </p>
               <strong className="mt-2 block text-2xl font-semibold tabular-nums text-white">
                 {telemetryConfig.unit === "minutes"
@@ -712,7 +711,7 @@ export default function History() {
               </span>
               <p className="mt-3 text-xs leading-5 text-white/45">
                 {selectedDate
-                  ? format(parseISO(selectedDate), "EEEE, MMM d")
+                  ? format(parseISO(selectedDate), "EEEE, d MMM")
                   : "No day selected"}
               </p>
               <div className="mt-5 space-y-3 border-t border-white/[.08] pt-4 text-[9px] font-bold uppercase tracking-[.14em] text-white/34">
@@ -746,7 +745,7 @@ export default function History() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[8px] font-bold uppercase tracking-[.16em] text-white/38">
-                  Direction matrix
+                  По занятиям
                 </p>
                 <p className="mt-1 text-xs text-white/42">
                   Share of the selected measure by active direction.
@@ -832,8 +831,8 @@ export default function History() {
               <p className="instrument-label">History / signal explorer</p>
               <h2 className="mt-2 text-2xl font-bold text-white">
                 {chartMode === "composition"
-                  ? "The shape of each day."
-                  : "Weekly rhythm."}
+                  ? "По дням"
+                  : "По неделям"}
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/60">
                 {chartMode === "composition"
@@ -851,14 +850,14 @@ export default function History() {
                 aria-pressed={chartMode === "composition"}
                 onClick={() => setChartMode("composition")}
               >
-                Day composition
+                По занятиям
               </button>
               <button
                 type="button"
                 aria-pressed={chartMode === "rhythm"}
                 onClick={() => setChartMode("rhythm")}
               >
-                Weekly trace
+                По неделям
               </button>
             </div>
           </div>
@@ -927,22 +926,21 @@ export default function History() {
           <span className="history-daily-effort__scene-mask" aria-hidden="true" />
           <div className="relative z-10">
             <p className="text-[9px] font-bold uppercase tracking-[.22em] text-[#ff9a89]">
-              Return field
+              Календарь
             </p>
-            <h2 className="mt-2 text-2xl font-bold text-white">Daily effort</h2>
+            <h2 className="mt-2 text-2xl font-bold text-white">По дням</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/44">
-              Each day keeps its own mark. Warm autumn leaves carry practice; a
-              separate teal line records sport.
+              Листья показывают занятия, бирюзовая линия — спорт.
             </p>
           </div>
           <div className="relative z-10 flex shrink-0 self-start items-center gap-3 rounded-lg border border-[#8fd1cd]/20 bg-[#07131a]/75 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-white/55">
-            <span>{dailyEffortActiveDays} active days</span>
+            <span>{dailyEffortActiveDays} активных дней</span>
             {dailyEffortRestDays > 0 && (
-              <span className="text-[#c2d2e9]">{dailyEffortRestDays} rest</span>
+              <span className="text-[#c2d2e9]">{dailyEffortRestDays} отдыха</span>
             )}
             <span className="text-[#ff9a89]">{formatMinutes(metricTotal)}</span>
             <span className="history-disclosure-indicator flex items-center gap-1.5 text-[#a9dfd9]">
-              <span>{dailyEffortOpen ? "Collapse" : "Expand"}</span>
+              <span>{dailyEffortOpen ? "Свернуть" : "Развернуть"}</span>
               <ChevronDown className="history-disclosure-chevron h-3.5 w-3.5" />
             </span>
           </div>
@@ -985,8 +983,8 @@ export default function History() {
               </p>
               <h3 className="mt-2 text-base font-semibold text-white">
                 {selectedDate
-                  ? format(parseISO(selectedDate), "EEEE, MMM d")
-                  : "Choose a day"}
+                  ? format(parseISO(selectedDate), "EEEE, d MMM")
+                  : "Выбери день"}
               </h3>
               <p className="mt-5 text-3xl font-semibold tabular-nums text-white">
                 {formatMinutes(selectedDay?.focusMinutes ?? 0)}
@@ -997,17 +995,17 @@ export default function History() {
               {(selectedDay?.sportMinutes ?? 0) > 0 && (
                 <p className="mt-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#72c6b3]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#62bca8] shadow-[0_0_8px_rgba(98,188,168,.65)]" />
-                  Sport · {formatMinutes(selectedDay?.sportMinutes ?? 0)}
+                  Спорт · {formatMinutes(selectedDay?.sportMinutes ?? 0)}
                 </p>
               )}
               {selectedDay?.restDay && (
                 <p className="mt-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#c2d2e9]">
-                  <MoonStar className="h-3.5 w-3.5" /> Rest day
+                  <MoonStar className="h-3.5 w-3.5" /> День отдыха
                 </p>
               )}
               <div className="mt-5 space-y-3 border-t border-white/[.08] pt-4 text-[9px] font-bold uppercase tracking-[.14em] text-white/34">
                 <div className="flex items-center justify-between gap-3">
-                  <span>Field coverage</span>
+                  <span>Охват</span>
                   <span className="text-white/70">
                     {dailyEffortActiveDays} days
                   </span>
@@ -1034,12 +1032,12 @@ export default function History() {
             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#ff8b7c]">
               {navigationContext.fromDashboard
                 ? "Carried from Dashboard"
-                : "Selected day"}
+                : "Выбранный день"}
             </p>
             <h2 className="mt-1 text-2xl font-bold text-white">
               {selectedDate
-                ? format(parseISO(selectedDate), "EEEE, MMMM d")
-                : "Choose a day"}
+                ? format(parseISO(selectedDate), "EEEE, d MMMM")
+                : "Выбери день"}
             </h2>
           </div>
           <div className="flex flex-col items-end gap-3 text-right">
@@ -1048,7 +1046,7 @@ export default function History() {
             </p>
             {(selectedDay?.sportMinutes ?? 0) > 0 && (
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-[#72c6b3]">
-                Sport · {formatMinutes(selectedDay?.sportMinutes ?? 0)}
+                Спорт · {formatMinutes(selectedDay?.sportMinutes ?? 0)}
               </p>
             )}
             {selectedDate && (
@@ -1072,14 +1070,14 @@ export default function History() {
             <p className="text-sm text-white/35">
               {selectedDay?.restDay
                 ? "Rest day marked. No activity was recorded, and the pause remains distinct from your practice history."
-                : "No activity recorded. Choose another day, mark it as rest, or log a session."}
+                : "Записей нет. Выбери другой день или отметь отдых."}
             </p>
             <Link href="/">
               <Button
                 variant="outline"
                 className="mt-5 rounded-2xl border-white/10 bg-white/5 text-white"
               >
-                Go to dashboard
+                На главную
               </Button>
             </Link>
           </div>
@@ -1099,15 +1097,15 @@ export default function History() {
                   </p>
                   <p className="mt-1 text-[11px] text-white/60">
                     {formatMinutes(minutes)} · {count}{" "}
-                    {count === 1 ? "session" : "sessions"} ·{" "}
-                    {activity.activityType}
+                    зап. ·{" "}
+                    {activity.activityType === "sport" ? "спорт" : activity.activityType === "friction" ? "потери" : "практика"}
                   </p>
                 </div>
               ))}
             </div>
             <div>
               <h3 className="mb-3 text-xs font-medium text-white/60">
-                Session order · recording time in Moscow
+                Записи по московскому времени
               </h3>
               <ol
                 className="space-y-2"
@@ -1138,13 +1136,13 @@ export default function History() {
                       <p className="mt-1 text-[11px] text-white/55">
                         {recordedTime(log.createdAt) ? (
                           <time dateTime={log.createdAt} title={log.createdAt}>
-                            Logged {recordedTime(log.createdAt)} MSK
+                            Записано {recordedTime(log.createdAt)} МСК
                           </time>
                         ) : (
                           "Recording time unavailable"
                         )}
                         {" · "}
-                        {log.activityType}
+                        {log.activityType === "sport" ? "спорт" : log.activityType === "friction" ? "потери" : "практика"}
                       </p>
                       {log.notes && (
                         <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-white/65">
@@ -1161,7 +1159,7 @@ export default function History() {
       </section>
 
       <p className="text-center text-[10px] font-semibold uppercase tracking-widest text-white/20">
-        Longest session in this period: {formatMinutes(longestSession)}
+        Самое долгое занятие за период {formatMinutes(longestSession)}
       </p>
     </div>
   );

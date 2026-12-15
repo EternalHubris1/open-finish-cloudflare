@@ -176,7 +176,7 @@ export function TodayPlan({
           <p
             className={`text-[9px] font-bold uppercase tracking-[.2em] ${light ? "text-black/35" : "text-white/30"}`}
           >
-            Return cue
+            План на день
           </p>
         )}
         {!compact && (
@@ -204,8 +204,8 @@ export function TodayPlan({
               htmlFor="today-intention"
               className={`text-[10px] font-bold uppercase tracking-[.16em] ${light ? "text-black/45" : "text-white/40"}`}
             >
-              Current intention{" "}
-              <span className="normal-case tracking-normal">(optional)</span>
+              Цель{" "}
+              <span className="normal-case tracking-normal">(необязательно)</span>
             </label>
             <Textarea
               id="today-intention"
@@ -213,7 +213,7 @@ export function TodayPlan({
               onChange={(event) => setIntention(event.target.value)}
               maxLength={280}
               rows={compact ? 2 : 4}
-              placeholder="What would make the next return easier to enter?"
+              placeholder="С чего начнёшь в следующий раз?"
               className={`resize-none rounded-2xl ${light ? "border-black/10 bg-black/[.025] text-black placeholder:text-black/30" : "border-white/10 bg-white/[.035] text-white placeholder:text-white/25"}`}
             />
           </div>
@@ -223,8 +223,8 @@ export function TodayPlan({
                 htmlFor="today-focus"
                 className={`text-[10px] font-bold uppercase tracking-[.16em] ${light ? "text-black/45" : "text-white/40"}`}
               >
-                Direction to keep in view{" "}
-                <span className="normal-case tracking-normal">(optional)</span>
+                Занятие{" "}
+                <span className="normal-case tracking-normal">(необязательно)</span>
               </label>
               <select
                 id="today-focus"
@@ -237,7 +237,7 @@ export function TodayPlan({
                 className={`h-10 w-full rounded-xl border px-3 text-sm outline-none focus:ring-2 focus:ring-[#ff7868] ${light ? "border-black/10 bg-white text-black" : "border-white/10 bg-white/[.035] text-white"}`}
               >
                 <option className="bg-white text-black" value="">
-                  No direction selected
+                  Не выбрано
                 </option>
                 {activities.map((activity) => (
                   <option
@@ -255,8 +255,8 @@ export function TodayPlan({
                 htmlFor="today-external-link"
                 className={`text-[10px] font-bold uppercase tracking-[.16em] ${light ? "text-black/45" : "text-white/40"}`}
               >
-                Context link{" "}
-                <span className="normal-case tracking-normal">(optional)</span>
+                Ссылка{" "}
+                <span className="normal-case tracking-normal">(необязательно)</span>
               </label>
               <Input
                 id="today-external-link"
@@ -289,7 +289,7 @@ export function TodayPlan({
               disabled={updateContext.isPending || preview}
               className="rounded-full bg-[#e95448] px-6 text-[10px] font-bold uppercase tracking-[.14em] text-white hover:bg-[#f26456]"
             >
-              {updateContext.isPending ? "Saving…" : "Save context"}
+              {updateContext.isPending ? "Сохранение…" : "Сохранить"}
             </Button>
             {externalUrl && (
               <a
@@ -298,8 +298,8 @@ export function TodayPlan({
                 rel="noopener noreferrer"
                 className={`signal-button inline-flex min-h-11 items-center justify-center gap-3 rounded-xl border px-5 py-3 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9a89] ${light ? "border-black/15 bg-black/5 text-black/75 hover:bg-black/10" : "border-white/20 bg-white/[.08] text-white/85 hover:bg-white/[.14]"}`}
               >
-                <Link2 className="h-4 w-4" /> Open context{" "}
-                <span className="sr-only">in a new tab</span>
+                <Link2 className="h-4 w-4" /> Открыть ссылку{" "}
+                <span className="sr-only">в новой вкладке</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}

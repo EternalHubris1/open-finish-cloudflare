@@ -42,7 +42,53 @@ def abstain(scores, correct, threshold):
     return [round(len(chosen)/(len(scores) or 1),6), round(sum(chosen)/(len(chosen) or 1),6)]
 
 
+def split(rows, cutoff):
+    unique = list(dict.fromkeys(tuple(r) for r in rows if r[2] is not None))
+    return [[list(r) for r in unique if (r[0] < cutoff) == train] for train in (True, False)]
+
+
+def fill(train, test):
+    from statistics import median
+    known = [v for v in train if v is not None]
+    if not known:
+        return None
+    m = median(known)
+    return [m] + [[m if v is None else v for v in col] for col in (train, test)]
+
+
+def delivery(x, y, median):
+    if not x:
+        return None
+    return [median, *(fit(x, y) if len(set(x)) > 1 else [0, round(sum(y)/len(y), 6)])]
+
+
+def serve(model, requests):
+    m, w, b = model
+    return ["error" if v != "v1" or (x is not None and x < 0)
+            else round(w * (m if x is None else x) + b, 2) for v, x in requests]
+
+
+def gate(y, old, new):
+    if not y or len(y) != len(old) or len(y) != len(new):
+        return "hold"
+    a, b = [np.abs(np.subtract(y, pred)) for pred in (old, new)]
+    return "deploy" if b.mean() < a.mean() and b.max() <= a.max() else "hold"
+
+
+def rollout(windows):
+    valid = [(n, e, p) for n, e, p in windows if n >= 100]
+    if any(e / n > .02 or p > 250 for n, e, p in valid):
+        return 0
+    return [10, 50, 100][min(len(valid), 2)]
+
+
 checks = {
+    "pipe-split": split,
+    "pipe-fill": fill,
+    "pipe-fit": delivery,
+    "pipe-serve": serve,
+    "pipe-gate": gate,
+    "pipe-rollout": rollout,
     "step": lambda x,y,w,rate: round(float(w-2*rate*np.mean((w*np.array(x)-y)*x)),6),
     "slice": slice_error,
     "hit": lambda ranks,answers,k: round(sum(a in r[:k] for r,a in zip(ranks,answers))/(len(ranks) or 1),6),

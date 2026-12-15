@@ -38,7 +38,7 @@ export function RestDayToggle({
       onSuccess: async () => {
         await refresh();
         toast({
-          title: "Rest day marked",
+          title: "Отдых отмечен",
           description: "Existing sessions remain visible; the day pauses streak continuity.",
         });
       },
@@ -54,7 +54,7 @@ export function RestDayToggle({
     mutation: {
       onSuccess: async () => {
         await refresh();
-        toast({ title: "Rest day removed" });
+        toast({ title: "Отдых отменён" });
       },
       onError: () =>
         toast({
@@ -91,7 +91,7 @@ export function RestDayToggle({
       aria-pressed={restDay}
     >
       <Icon className={cn("h-3.5 w-3.5", pending && "animate-spin motion-reduce:animate-none")} />
-      {restDay ? "Rest day · undo" : "Mark rest day"}
+      {restDay ? "Отменить отдых" : "День отдыха"}
     </button>
   );
 }

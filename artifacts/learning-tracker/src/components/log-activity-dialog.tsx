@@ -240,8 +240,8 @@ export function LogActivityDialog({
               : isReflecting
                 ? "Close the loop"
                 : isLogged
-                  ? "Session marked"
-                  : "Log Session"}
+                  ? "Занятие записано"
+                  : "Записать занятие"}
           </DialogTitle>
           <DialogDescription className="text-white/40 uppercase tracking-widest text-[10px] font-bold">
             {isResonating
@@ -249,7 +249,7 @@ export function LogActivityDialog({
               : isReflecting
                 ? "Optional reflection for your next meaningful move"
                 : isLogged
-                  ? "Your session is saved"
+                  ? "Занятие сохранено"
                   : `Record your practice for ${activity.name}`}
           </DialogDescription>
         </DialogHeader>
@@ -479,16 +479,16 @@ export function LogActivityDialog({
                   htmlFor="recall-note"
                   className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
                 >
-                  Recall checkpoint{" "}
+                  Проверка по памяти{" "}
                   <span className="normal-case tracking-normal">
-                    (optional)
+                    (необязательно)
                   </span>
                 </Label>
                 <Textarea
                   id="recall-note"
                   value={recallNote}
                   onChange={(event) => setRecallNote(event.target.value)}
-                  placeholder="Before looking at notes: what do you remember, understand, or want to test?"
+                  placeholder="Что помнишь без конспекта?"
                   maxLength={280}
                   rows={2}
                   className="resize-none rounded-2xl border-white/10 bg-white/5 text-white placeholder:text-white/20 focus-visible:ring-red-500"
@@ -506,7 +506,7 @@ export function LogActivityDialog({
                   htmlFor="duration"
                   className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
                 >
-                  Duration (minutes)
+                  Длительность, мин
                 </Label>
                 <Input
                   id="duration"
@@ -525,7 +525,7 @@ export function LogActivityDialog({
                   htmlFor="log-date"
                   className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
                 >
-                  Date
+                  Дата
                 </Label>
                 <Input
                   id="log-date"
@@ -545,13 +545,13 @@ export function LogActivityDialog({
                 htmlFor="notes"
                 className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
               >
-                Notes (optional)
+                Заметки
               </Label>
               <Textarea
                 id="notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="What did you focus on?"
+                placeholder="Чем занимался?"
                 rows={3}
                 className="rounded-2xl border-white/10 bg-white/5 text-white placeholder:text-white/20 focus-visible:ring-red-500 backdrop-blur-xl resize-none"
                 data-testid="input-notes"
@@ -566,7 +566,7 @@ export function LogActivityDialog({
                 className="flex-1 rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 text-white backdrop-blur-xl"
                 data-testid="button-cancel"
               >
-                Cancel
+                Отмена
               </Button>
               <Button
                 type="submit"
@@ -574,7 +574,7 @@ export function LogActivityDialog({
                 className="flex-1 rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white shadow-lg hover:shadow-red-500/25 border-0 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 data-testid="button-submit-log"
               >
-                {logActivity.isPending ? "Logging..." : "Log Session"}
+                {logActivity.isPending ? "Сохранение…" : "Записать занятие"}
               </Button>
             </div>
           </form>
