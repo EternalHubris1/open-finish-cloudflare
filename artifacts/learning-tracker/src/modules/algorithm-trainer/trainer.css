@@ -604,3 +604,10 @@
     animation: none !important;
   }
 }
+
+.algorithm-room.pipeline-room {max-width: 900px;}
+.pipeline-room .trainer-layout {grid-template-columns: minmax(0, 1fr);}
+.pipeline-nav, .pipeline-nav > div {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pipeline-nav {justify-content:space-between;margin-bottom:12px;font-size:15px}
+.pipeline-nav button {min-height:44px;padding:0 10px;color:#99e4d4}
+.pipeline-nav button:hover {text-decoration:underline}

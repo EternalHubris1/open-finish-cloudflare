@@ -10,90 +10,85 @@ import {
   MoreHorizontal,
   X,
   BookOpenText,
-  ChevronRight,
   Code2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import dashboardThreshold from "@/assets/environments/optimized/dashboard-threshold.webp";
-import practiceHall from "@/assets/environments/optimized/activities-practice-hall.webp";
-import zenGarden from "@/assets/environments/optimized/history-zen-garden.webp";
-import readingRoom from "@/assets/environments/optimized/cabinet-reading-room.webp";
-import armoryRoom from "@/assets/environments/optimized/cabinet-armory-room.webp";
 
 type SidebarRoute = {
   path: string;
+  keyName: string;
   label: string;
   cue: string;
   icon: ComponentType<{ className?: string }>;
-  scene?: string;
-  scenePosition?: string;
 };
 
 const orientationRoutes: SidebarRoute[] = [
   {
     path: "/",
-    label: "Dashboard",
-    cue: "Current signal",
+    keyName: "dashboard",
+    label: "Главная",
+    cue: "Итоги дня",
     icon: Home,
-    scene: dashboardThreshold,
-    scenePosition: "object-center",
   },
   {
     path: "/activities",
-    label: "Activities",
-    cue: "Directions",
+    keyName: "activities",
+    label: "Занятия",
+    cue: "Все занятия",
     icon: Target,
-    scene: practiceHall,
-    scenePosition: "object-right",
   },
   {
     path: "/history",
-    label: "History",
-    cue: "Patterns over time",
+    keyName: "history",
+    label: "История",
+    cue: "История занятий",
     icon: CalendarDays,
-    scene: zenGarden,
-    scenePosition: "object-center",
   },
   {
     path: "/reflections",
-    label: "Cabinet",
-    cue: "Reflections & tools",
+    keyName: "cabinet",
+    label: "Кабинет",
+    cue: "Спринты и заметки",
     icon: BookOpenText,
-    scene: readingRoom,
-    scenePosition: "object-center",
   },
 ];
 
 const longViewRoutes: SidebarRoute[] = [
   {
     path: "/algorithms",
-    label: "Practice Lab",
-    cue: "Practice maps",
+    keyName: "practice lab",
+    label: "Практика",
+    cue: "Задачи и курсы",
     icon: Code2,
-    scene: practiceHall,
   },
   {
     path: "/achievements",
-    label: "Progress",
-    cue: "Works & milestones",
+    keyName: "progress",
+    label: "Прогресс",
+    cue: "Работы и достижения",
     icon: Award,
-    scene: armoryRoom,
-    scenePosition: "object-center",
   },
 ];
 
 const utilityRoutes: SidebarRoute[] = [
   {
     path: "/settings",
-    label: "Settings",
-    cue: "Dōjō controls",
+    keyName: "settings",
+    label: "Настройки",
+    cue: "Настройки",
     icon: Settings2,
   },
 ];
 
 function routeIsActive(location: string, path: string) {
-  if(path==="/algorithms" && (location.startsWith("/learn")||location.startsWith("/reflections/sprints/")))return true;
-  if(path==="/reflections" && location.startsWith("/reflections/sprints/"))return false;
+  if (
+    path === "/algorithms" &&
+    (location.startsWith("/learn") ||
+      location.startsWith("/reflections/sprints/"))
+  )
+    return true;
+  if (path === "/reflections" && location.startsWith("/reflections/sprints/"))
+    return false;
   return path === "/"
     ? location === path
     : location === path || location.startsWith(`${path}/`);
@@ -109,77 +104,24 @@ function DesktopRoute({
   const Icon = route.icon;
   return (
     <Link
-      href={route.path + (import.meta.env.DEV && new URLSearchParams(window.location.search).has("preview") ? "?preview" : "")}
+      href={
+        route.path +
+        (import.meta.env.DEV &&
+        new URLSearchParams(window.location.search).has("preview")
+          ? "?preview"
+          : "")
+      }
       aria-current={active ? "page" : undefined}
       className={cn(
-        "sidebar-route group relative flex min-h-12 items-center gap-3 overflow-hidden rounded-2xl border px-2.5 py-2",
+        "flex min-h-11 items-center gap-3 rounded-xl px-4 text-sm transition-colors focus-visible:outline focus-visible:outline-[#ffb19e]",
         active
-          ? "border-[#ff8b7c]/48 bg-[linear-gradient(100deg,rgba(255,111,97,.24),rgba(255,194,104,.08)_70%,transparent)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_14px_34px_rgba(0,0,0,.24),0_0_24px_rgba(255,111,97,.08)]"
-          : "border-white/[.055] bg-white/[.014] text-white/52 hover:border-[#ffb1a7]/25 hover:bg-white/[.06] hover:text-white/90",
+          ? "bg-[#ff9078]/10 text-[#ffb19e] font-semibold"
+          : "text-slate-300 hover:bg-white/5 hover:text-white",
       )}
-      data-testid={`nav-${route.label.toLowerCase()}`}
+      data-testid={`nav-${route.keyName}`}
     >
-      {route.scene ? (
-        <span
-          className={cn(
-            "relative z-10 h-10 w-[3.75rem] shrink-0 overflow-hidden rounded-xl border transition-[border-color,box-shadow] duration-200",
-            active
-              ? "border-[#ff8b7c]/42 shadow-[0_0_18px_rgba(255,111,97,.16)]"
-              : "border-white/[.09] group-hover:border-[#ffb1a7]/26",
-          )}
-        >
-          <img
-            src={route.scene}
-            alt=""
-            aria-hidden="true"
-            className={cn(
-              "h-full w-full object-cover opacity-88 brightness-[.82] contrast-90 saturate-[.78] transition-transform duration-300 group-hover:scale-[1.04]",
-              route.scenePosition ?? "object-center",
-            )}
-          />
-          <span
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(7,10,15,.08),rgba(7,10,15,.58))]"
-            aria-hidden="true"
-          />
-        </span>
-      ) : (
-        <span
-          className={cn(
-            "relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-[color,background-color,border-color] duration-200",
-            active
-              ? "border-[#ff7868]/45 bg-[#ff7868]/18 text-[#ffb1a7]"
-              : "border-white/[.08] bg-white/[.035] text-white/48 group-hover:border-[#ffb1a7]/22 group-hover:text-white/85",
-          )}
-        >
-          <Icon className="h-4 w-4" />
-        </span>
-      )}
-      <span className="relative z-10 min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-semibold tracking-[-.01em]">
-          {route.label}
-        </span>
-        <span
-          className={cn(
-            "mt-0.5 block truncate text-[8px] font-bold uppercase tracking-[.15em] transition-colors",
-            active
-              ? "text-[#ff9a89]/62"
-              : "text-white/20 group-hover:text-white/34",
-          )}
-        >
-          {route.cue}
-        </span>
-      </span>
-      <ChevronRight
-        className={cn(
-          "relative z-10 h-3.5 w-3.5 shrink-0 transition-[opacity,transform,color] duration-200",
-          active
-            ? "translate-x-0 text-[#ff9a89]/70 opacity-100"
-            : "-translate-x-1 text-white/30 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
-        )}
-      />
-      {active && (
-        <span className="absolute z-10 inset-y-2 left-0 w-0.5 rounded-full bg-gradient-to-b from-[#ffc268] via-[#ff7868] to-[#ff7868]/20 shadow-[0_0_12px_rgba(255,120,104,.65)]" />
-      )}
+      <Icon className="h-[18px] w-[18px]" />
+      {route.label}
     </Link>
   );
 }
@@ -196,13 +138,10 @@ function RouteSection({
   const sectionId = `sidebar-${label.toLowerCase().replaceAll(" ", "-")}`;
   return (
     <section aria-labelledby={sectionId} className="relative">
-      <p
-        id={sectionId}
-        className="sidebar-section-label mb-2 flex items-center gap-2 px-3 text-[8px] font-bold uppercase tracking-[.24em] text-[#ffb1a7]/58"
-      >
+      {" "}
+      <h2 id={sectionId} className="sr-only">
         {label}
-        <span className="h-px flex-1 bg-gradient-to-r from-[#ff7868]/22 to-transparent" />
-      </p>
+      </h2>
       <div className="space-y-1">
         {routes.map((route) => (
           <DesktopRoute
@@ -224,68 +163,49 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
 
   return (
     <>
-      <aside className="sidebar-shell relative z-20 hidden h-dvh w-[17rem] shrink-0 flex-col overflow-hidden border-r border-[#ffb1a7]/20 lg:flex">
-        <div
-          className="sidebar-shoji pointer-events-none absolute inset-0"
-          aria-hidden="true"
-        />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_30%_0%,rgba(255,111,97,.2),transparent_62%)]" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-[#ff7868]/38 to-transparent shadow-[0_0_14px_rgba(255,120,104,.12)]" />
-
-        <header className="relative border-b border-white/[.055] px-5 py-5">
-          <div className="flex items-center gap-3.5">
-            <div className="sidebar-emblem relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#ff7868]/28 bg-[#ff7868]/[.055] shadow-[inset_0_1px_0_rgba(255,255,255,.05),0_0_26px_rgba(255,111,97,.09)]">
-              <span
-                className="text-[13px] font-bold tracking-[-.16em] text-[#ff8b7c]"
-                style={{ fontFamily: "serif" }}
-              >
-                道場
-              </span>
-            </div>
-            <div className="min-w-0">
-              <h1 className="truncate text-[15px] font-semibold tracking-[-.02em] text-white">
-                Eternal Dodjo
-              </h1>
-              <p className="mt-1 text-[8px] font-bold uppercase tracking-[.22em] text-[#ff9a89]/60">
-                Private practice · live line
-              </p>
-            </div>
-          </div>
+      <aside className="sidebar-shell relative z-20 hidden h-dvh w-[14rem] shrink-0 flex-col overflow-hidden border-r border-[#ffb1a7]/20 lg:flex">
+        <header className="flex items-center gap-3 px-6 py-7 text-base font-semibold text-white">
+          <span aria-hidden="true" className="text-sm text-[#ff9a89]">
+            道場
+          </span>
+          Eternal Dodjo
         </header>
-
-        <nav className="relative flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto border-y border-white/[.035] bg-black/[.08] px-3 py-5">
+        <nav className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-y border-white/[.035] bg-black/[.08] px-3 py-5">
           <RouteSection
-            label="Practice"
+            label="Обзор"
             routes={orientationRoutes}
             location={location}
           />
           <RouteSection
-            label="Waypoints"
+            label="Обучение"
             routes={longViewRoutes}
             location={location}
           />
           <div className="mt-auto border-t border-white/[.055] pt-3">
-            <div
-              className="grid grid-cols-2 gap-2"
-              aria-label="Secondary navigation"
-            >
+            <div className="grid gap-2" aria-label="Настройки">
               {utilityRoutes.map((route) => {
                 const Icon = route.icon;
                 const active = routeIsActive(location, route.path);
                 return (
                   <Link
                     key={route.path}
-                    href={route.path + (import.meta.env.DEV && new URLSearchParams(window.location.search).has("preview") ? "?preview" : "")}
+                    href={
+                      route.path +
+                      (import.meta.env.DEV &&
+                      new URLSearchParams(window.location.search).has("preview")
+                        ? "?preview"
+                        : "")
+                    }
                     aria-current={active ? "page" : undefined}
                     aria-label={route.label}
                     title={route.cue}
                     className={cn(
-                      "sidebar-route group flex min-h-10 items-center justify-center gap-2 rounded-xl border px-2 py-2 text-[9px] font-bold uppercase tracking-[.12em] transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
+                      "sidebar-route group flex min-h-10 items-center justify-center gap-2 rounded-xl border px-2 py-2 text-sm transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
                       active
                         ? "border-[#ff7868]/42 bg-[#ff7868]/18 text-[#ffb1a7] shadow-[0_0_24px_rgba(255,111,97,.16)]"
-                        : "border-white/[.09] bg-white/[.028] text-white/42 hover:border-[#ffb1a7]/22 hover:bg-white/[.065] hover:text-white/80",
+                        : "border-white/[.09] bg-white/[.028] text-white/65 hover:border-[#ffb1a7]/22 hover:bg-white/[.065] hover:text-white/80",
                     )}
-                    data-testid={`nav-${route.label.toLowerCase()}`}
+                    data-testid={`nav-${route.keyName}`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                     <span>{route.label}</span>
@@ -300,16 +220,16 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
           <button
             type="button"
             onClick={() => void onLogout()}
-            className="sidebar-route flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-white/24 hover:border-white/[.055] hover:bg-white/[.035] hover:text-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70"
+            className="sidebar-route flex w-full items-center justify-center gap-2 rounded-xl border border-transparent px-3 py-2 text-sm text-white/65 hover:border-white/[.055] hover:bg-white/[.035] hover:text-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70"
           >
-            <LogOut className="h-3.5 w-3.5" /> Sign out
+            <LogOut className="h-3.5 w-3.5" /> Выйти
           </button>
         </footer>
       </aside>
 
       <nav
         className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-white/10 bg-[#070a0f]/94 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-18px_50px_rgba(0,0,0,.28)] backdrop-blur-2xl lg:hidden"
-        aria-label="Primary navigation"
+        aria-label="Основная навигация"
       >
         {mobilePrimaryRoutes.map((route) => {
           const Icon = route.icon;
@@ -317,13 +237,19 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
           return (
             <Link
               key={route.path}
-              href={route.path + (import.meta.env.DEV && new URLSearchParams(window.location.search).has("preview") ? "?preview" : "")}
+              href={
+                route.path +
+                (import.meta.env.DEV &&
+                new URLSearchParams(window.location.search).has("preview")
+                  ? "?preview"
+                  : "")
+              }
               aria-current={active ? "page" : undefined}
               className={cn(
-                "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[8px] font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
+                "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
                 active
                   ? "border-[#ff7868]/14 bg-[#ff7868]/10 text-[#ff9a89]"
-                  : "border-transparent text-white/32",
+                  : "border-transparent text-white/65",
               )}
             >
               <Icon className="relative z-10 h-5 w-5" />
@@ -339,15 +265,13 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
         <button
           type="button"
           aria-expanded={mobileMoreOpen}
-          aria-label={
-            mobileMoreOpen ? "Close more navigation" : "Open more navigation"
-          }
+          aria-label={mobileMoreOpen ? "Закрыть меню" : "Открыть меню"}
           onClick={() => setMobileMoreOpen((open) => !open)}
           className={cn(
-            "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[8px] font-bold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
+            "sidebar-route relative flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8b7c]/70",
             mobileMoreOpen
               ? "border-[#ff7868]/14 bg-[#ff7868]/10 text-[#ff9a89]"
-              : "border-transparent text-white/32",
+              : "border-transparent text-white/65",
           )}
         >
           {mobileMoreOpen ? (
@@ -355,12 +279,12 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
           ) : (
             <MoreHorizontal className="h-5 w-5" />
           )}
-          More
+          Ещё
         </button>
         {mobileMoreOpen && (
           <div className="quiet-reveal absolute bottom-[calc(100%+.65rem)] right-2 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#0b0e14]/97 p-2 shadow-[0_24px_80px_rgba(0,0,0,.55)] backdrop-blur-2xl">
             <p className="px-3 pb-2 pt-1 text-[8px] font-bold uppercase tracking-[.22em] text-white/22">
-              Waypoints
+              Обучение
             </p>
             {longViewRoutes.map((route) => {
               const Icon = route.icon;
@@ -368,7 +292,13 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
               return (
                 <Link
                   key={route.path}
-                  href={route.path + (import.meta.env.DEV && new URLSearchParams(window.location.search).has("preview") ? "?preview" : "")}
+                  href={
+                    route.path +
+                    (import.meta.env.DEV &&
+                    new URLSearchParams(window.location.search).has("preview")
+                      ? "?preview"
+                      : "")
+                  }
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "sidebar-route flex items-center gap-3 rounded-2xl border px-3 py-2.5",
@@ -399,7 +329,13 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
               return (
                 <Link
                   key={route.path}
-                  href={route.path + (import.meta.env.DEV && new URLSearchParams(window.location.search).has("preview") ? "?preview" : "")}
+                  href={
+                    route.path +
+                    (import.meta.env.DEV &&
+                    new URLSearchParams(window.location.search).has("preview")
+                      ? "?preview"
+                      : "")
+                  }
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "sidebar-route flex items-center gap-3 rounded-2xl border px-3 py-2.5",
@@ -429,7 +365,7 @@ export function AppSidebar({ onLogout }: { onLogout: () => Promise<void> }) {
               <span className="grid h-8 w-8 place-items-center rounded-xl border border-white/[.06] bg-white/[.03]">
                 <LogOut className="h-4 w-4" />
               </span>
-              Sign out
+              Выйти
             </button>
           </div>
         )}

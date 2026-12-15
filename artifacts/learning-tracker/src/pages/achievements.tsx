@@ -146,9 +146,9 @@ export default function Achievements() {
       {
         id: 9001,
         type: "system_milestone",
-        title: "A Line Became a Practice",
+        title: "Регулярная практика",
         description:
-          "You returned often enough for effort to become part of the landscape.",
+          "Занятия стали привычкой.",
         icon: "✦",
         activityId: null,
         activityName: null,
@@ -270,7 +270,7 @@ export default function Achievements() {
             onClick={() => void achievementsQuery.refetch()}
             className="signal-button inline-flex items-center gap-2 rounded-2xl bg-[#e95448] px-5 py-3 text-sm font-semibold text-white hover:bg-[#f26456]"
           >
-            <RefreshCw className="h-4 w-4" /> Retry
+            <RefreshCw className="h-4 w-4" /> Повторить
           </button>
         </div>
       </div>
@@ -305,7 +305,7 @@ export default function Achievements() {
             <div className="absolute inset-x-16 top-[-5rem] h-44 rounded-full bg-[#ff7968]/14 blur-3xl" />
             <Sparkles className="relative mx-auto mb-6 h-5 w-5 text-[#ffc268]" />
             <p className="relative text-[9px] font-bold uppercase tracking-[.28em] text-[#ffc268]/75">
-              A mark in the whole journey
+              Новое достижение
             </p>
             <div className="relative my-7 text-6xl">
               {latestAchievement.icon || "🏆"}
@@ -317,15 +317,15 @@ export default function Achievements() {
               {latestAchievement.description}
             </DialogDescription>
             <p className="relative mt-7 text-[9px] font-bold uppercase tracking-[.18em] text-white/28">
-              Earned{" "}
-              {achievementDate(latestAchievement.unlockedAt, "MMMM d, yyyy")}
+              Получено{" "}
+              {achievementDate(latestAchievement.unlockedAt, "d MMMM yyyy")}
             </p>
             <button
               type="button"
               onClick={closeRitual}
               className="signal-button relative mt-8 rounded-full bg-[#e95448] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white hover:bg-[#f26456]"
             >
-              Keep the mark
+              Готово
             </button>
           </DialogContent>
         </Dialog>
@@ -340,13 +340,13 @@ export default function Achievements() {
               <img src={progressArchiveEmblem} alt="" className="h-9 w-9 object-contain grayscale brightness-[1.55] contrast-[1.1] opacity-90" />
             </span>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#ff9a89]">Long-view room</p>
-              <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em] text-white md:text-4xl">Progress</h1>
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-[#ff8b7c]/80">Finished work first · milestones and return lines kept in context</p>
+              <p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#ff9a89]">Итоги</p>
+              <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em] text-white md:text-4xl">Прогресс</h1>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-[#ff8b7c]/80">Завершённые работы, достижения и серии</p>
             </div>
           </div>
           <Button type="button" onClick={() => setActiveTab("journey")} className="signal-button h-11 rounded-full border border-[#ffc268]/24 bg-black/25 px-5 text-[10px] font-bold uppercase tracking-[.14em] text-[#ffe0a5] backdrop-blur-md hover:bg-white/[.08]">
-            <Award className="mr-2 h-4 w-4" /> Journey marks
+            <Award className="mr-2 h-4 w-4" /> Достижения
           </Button>
         </div>
       </header>
@@ -366,7 +366,7 @@ export default function Achievements() {
                 animate={false}
               />
               <div>
-                <DialogTitle className="text-2xl font-semibold">Journey marks</DialogTitle>
+                <DialogTitle className="text-2xl font-semibold">Достижения</DialogTitle>
                 <DialogDescription className="mt-1 text-white/46">Rare milestones kept quietly beside the completed-work archive.</DialogDescription>
               </div>
             </div>
@@ -383,7 +383,7 @@ export default function Achievements() {
                 onClick={() => void achievementsQuery.refetch()}
                 className="signal-button inline-flex items-center gap-2 rounded-xl px-3 py-2 font-semibold hover:bg-white/5"
               >
-                <RefreshCw className="h-4 w-4" /> Retry
+                <RefreshCw className="h-4 w-4" /> Повторить
               </button>
             </div>
           )}
@@ -457,7 +457,7 @@ export default function Achievements() {
                       </div>
                       <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/42">{achievement.description}</p>
                       <span className="mt-2 block text-[8px] font-bold uppercase tracking-[.13em] text-white/30">
-                        {achievementDate(achievement.unlockedAt, "MMM d, yyyy")}
+                        {achievementDate(achievement.unlockedAt, "d MMM yyyy")}
                       </span>
                     </div>
                   </div>

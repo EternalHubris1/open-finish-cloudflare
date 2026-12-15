@@ -197,15 +197,15 @@ function Workspace({
       setBaseline(JSON.stringify(result.state));
       setMessage(
         preview
-          ? "Saved in this preview session only."
-          : "Saved to your workspace.",
+          ? "Сохранено в тестовой вкладке."
+          : "Сохранено.",
       );
       return true;
     } catch (reason) {
       setError(
         reason instanceof Error
           ? reason.message
-          : "Save failed. Export the draft and retry.",
+          : "Не удалось сохранить. Выгрузи черновик и повтори попытку.",
       );
       return false;
     } finally {
@@ -241,7 +241,7 @@ function Workspace({
       if (event.data.phase === "running")
         limit(
           10000,
-          "Execution stopped after 10 seconds. Check loops and complexity, then retry.",
+          "Прошло 10 секунд. Проверь циклы и сложность решения.",
         );
       if (["done", "error"].includes(event.data.phase)) stop();
     };
@@ -250,7 +250,7 @@ function Workspace({
       setRun({
         phase: "error",
         error:
-          "Python could not load. Check your connection or continue on the source.",
+          "Не удалось загрузить Python. Проверь подключение.",
       });
     };
     instance.postMessage({
@@ -267,7 +267,7 @@ function Workspace({
   const recordAttempt = async () => {
     const duration = Number(minutes);
     if (!Number.isInteger(duration) || duration < 0 || duration > 1440) {
-      setError("Use a duration from 0 to 1440 minutes.");
+      setError("Укажи длительность от 0 до 1440 минут.");
       return;
     }
     if (state.attempts.length >= 100) {
@@ -315,7 +315,7 @@ function Workspace({
           onClick={() => change({ queued: !state.queued })}
         >
           <Bookmark size={16} />
-          {state.queued ? "In queue" : "Add to queue"}
+          {state.queued ? "В очереди" : "В очередь"}
         </button>
       </header>
       {activeProblem.manual ? (
@@ -325,7 +325,7 @@ function Workspace({
         </p>
       ) : (
         <>
-        {problem.id.startsWith("dojo-ds-") && <Link className="practice-back" href={preview?"/learn/ds?preview":"/learn/ds"}>← Карта навыков DS и ML</Link>}
+        {problem.id.startsWith("dojo-ds-") && !problem.id.startsWith("dojo-ds-pipe-") && <Link className="practice-back" href={preview?"/learn/ds?preview":"/learn/ds"}>← Карта навыков DS и ML</Link>}
         <SourceNote problem={activeProblem} />
         </>
       )}
@@ -537,7 +537,7 @@ function Workspace({
             onClick={() => {
               if (
                 confirm(
-                  "Replace the current code with the starter? Notes and attempts stay unchanged.",
+                  "Вернуть начальный код? Заметки и попытки сохранятся.",
                 )
               )
                 change({ code: problem.starter });
@@ -575,18 +575,18 @@ function Workspace({
               ? (run.detail ??
                 "Загрузка Python… Первый запуск может занять несколько минут.")
               : run.phase === "running"
-                ? "Running Python…"
+                ? "Выполняем код…"
                 : run.error
-                  ? "Run stopped"
+                  ? "Запуск остановлен"
                   : run.results
-                    ? `${run.results.filter((item) => item.passed).length} / ${run.results.length} tests passed`
-                    : "Scratch run finished · not a source submission"}
+                    ? `${run.results.filter((item) => item.passed).length} / ${run.results.length} тестов пройдено`
+                    : "Пробный запуск завершён"}
           </strong>
           {run.error && <pre>{run.error}</pre>}
           {run.output && <pre>{run.output}</pre>}
           {run.results?.map((item, i) => (
             <p key={i}>
-              {item.passed ? "✓" : "×"} Test {i + 1} · actual: {item.actual}
+              {item.passed ? "✓" : "×"} Тест {i + 1} · результат: {item.actual}
             </p>
           ))}
         </div>
@@ -673,14 +673,14 @@ function Workspace({
         {message && <p className="trainer-success">{message}</p>}
         {dirty && (
           <p className="trainer-caption">
-            Unsaved changes · save before leaving this task.
+            Сохрани изменения перед переходом к следующей задаче.
           </p>
         )}
       </div>
       <details className="trainer-history">
-        <summary>Attempt history · {state.attempts.length}</summary>
+        <summary>История попыток · {state.attempts.length}</summary>
         {!state.attempts.length && (
-          <p>No attempts yet. Record an outcome above after practicing.</p>
+          <p>Попыток пока нет.</p>
         )}
         {state.attempts.map((item) => (
           <div className="trainer-history-row" key={item.id}>
@@ -853,6 +853,9 @@ export default function AlgorithmTrainer({ initialTrack }: { initialTrack?: Prac
     );
   const problem =
     allProblems.find((item) => item.id === selected) ?? catalog[0];
+  const pipeline = catalog.filter(item => item.id.startsWith("dojo-ds-pipe-"));
+  const step = pipeline.findIndex(item => item.id === problem.id);
+  const guided = mode === "data" && step >= 0;
   const openProblem = (id: string) => {
     if (id === selected) return true;
     if (
@@ -919,21 +922,29 @@ export default function AlgorithmTrainer({ initialTrack }: { initialTrack?: Prac
     return result;
   };
   return (
-    <div className="algorithm-room">
-      <Link className="practice-back" href={`/algorithms${preview ? "?preview" : ""}`}
+    <div className={guided ? "algorithm-room pipeline-room" : "algorithm-room"}>
+      <Link className="practice-back" href={`${guided ? "/learn/ds" : "/algorithms"}${preview ? "?preview" : ""}`}
         onClick={(event) => {
           if (dirty.current && !confirm("Черновик не сохранён. Вернуться к картам?")) event.preventDefault();
         }}>
-        <ArrowLeft size={16} aria-hidden="true" /> К картам практики
+        <ArrowLeft size={16} aria-hidden="true" /> {guided ? "DS и ML" : "К практике"}
       </Link>
-      <header className="practice-work-head">
+      {guided ? (
+        <div className="pipeline-nav" role="group" aria-label="Шаги пайплайна">
+          <span>Прогноз доставки · {step + 1} из {pipeline.length}</span>
+          <div>
+            {step > 0 && <button type="button" onClick={() => openProblem(pipeline[step - 1].id)}>Назад</button>}
+            {step + 1 < pipeline.length && <button type="button" onClick={() => openProblem(pipeline[step + 1].id)}>Дальше →</button>}
+          </div>
+        </div>
+      ) : <header className="practice-work-head">
         <h1>{({
           path: "Алгоритмы", library: "Каталог задач", due: "Повторение",
           data: "Анализ данных", math: "Математика", mixed: "Смешанная практика",
           queue: "Моя очередь", drills: "Локальные задачи",
         } as Record<string, string>)[mode]}</h1>
         <p>Выбери задачу, реши её в редакторе и сохрани результат.</p>
-      </header>
+      </header>}
       {preview && (
         <p className="trainer-notice">
           Тестовый режим: Python выполняется реально. Прогресс хранится только в
@@ -949,7 +960,7 @@ export default function AlgorithmTrainer({ initialTrack }: { initialTrack?: Prac
           </p>
         )}
       <div className="trainer-layout">
-        <aside className="trainer-library" aria-label="Задачи и подборки">
+        {!guided && <aside className="trainer-library" aria-label="Задачи и подборки">
           <h2 className="practice-list-title">Задачи</h2>
           <div className="trainer-filter">
             <label>
@@ -1184,18 +1195,18 @@ export default function AlgorithmTrainer({ initialTrack }: { initialTrack?: Prac
           >
             <Download size={16} /> Экспорт прогресса
           </button>
-        </aside>
+        </aside>}
         {records.isPending ? (
           <section className="trainer-workspace" role="status">
-            Loading your practice history…
+            Загружаем историю…
           </section>
         ) : records.isError ? (
           <section className="trainer-workspace">
-            <h2>Your history could not be loaded</h2>
+            <h2>Не удалось загрузить историю</h2>
             <p role="alert">{records.error.message}</p>
-            <p>Nothing has been replaced. Retry before starting a new draft.</p>
+            <p>Обнови историю перед началом работы.</p>
             <button onClick={() => void records.refetch()}>
-              Retry loading
+              Повторить загрузку
             </button>
           </section>
         ) : (

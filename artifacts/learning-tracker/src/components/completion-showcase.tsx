@@ -46,20 +46,20 @@ export function CompletionShowcase({ light = false }: { light?: boolean }) {
           <p
             className={`text-[8px] font-bold uppercase tracking-[.2em] ${light ? "text-[#8a302b]" : "text-[#ff9a89]"}`}
           >
-            Sealed along the path
+            Результаты
           </p>
           <h2
             id="completion-showcase-title"
             className={`mt-1 text-lg font-semibold ${light ? "text-[#181719]" : "text-white"}`}
           >
-            Recent completions
+            Недавно завершено
           </h2>
         </div>
         <Link
           href="/achievements"
           className={`flex items-center gap-1 text-[8px] font-bold uppercase tracking-[.14em] ${light ? "text-black/45" : "text-white/40"}`}
         >
-          Open progress <ArrowUpRight className="h-3.5 w-3.5" />
+          Весь прогресс <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
       {recentRecords.length ? (
@@ -108,7 +108,7 @@ export function CompletionShowcase({ light = false }: { light?: boolean }) {
           href="/achievements"
           className={`mt-4 flex min-h-20 items-center justify-center gap-2 rounded-xl border border-dashed text-[9px] font-bold uppercase tracking-[.12em] ${light ? "border-black/10 text-black/36" : "border-white/[.08] text-white/32"}`}
         >
-          <Plus className="h-4 w-4" /> Register the first completed work
+          <Plus className="h-4 w-4" /> Добавить первую работу
         </Link>
       )}
     </section>

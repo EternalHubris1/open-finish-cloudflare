@@ -986,16 +986,14 @@ export default function Cabinet() {
                 aria-hidden="true"
                 className="h-7 w-7 shrink-0 object-contain opacity-72 grayscale brightness-[1.62] contrast-[.8] drop-shadow-[0_0_6px_rgba(255,177,167,.08)]"
               />
-              Cabinet · quiet records
+              Личное
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Cabinet
+              Кабинет
             </h1>
             <p className="cabinet-hero-copy mt-2 max-w-2xl text-sm leading-6 text-white/52 sm:mt-3">
-              <span className="sm:hidden">Reflections, useful tools, and notes for your next return.</span>
-              <span className="hidden sm:inline">Keep the useful traces of your practice: a period reflection, the
-              tools it revealed, and the small session notes that make return
-              easier.</span>
+              <span className="sm:hidden">Планы, ссылки и заметки.</span>
+              <span className="hidden sm:inline">Планы, ссылки и заметки к занятиям.</span>
             </p>
           </div>
           <div className="cabinet-hero-actions grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
@@ -1003,27 +1001,27 @@ export default function Cabinet() {
               onClick={() => openSprintDialog()}
               className="signal-button h-11 gap-2 rounded-2xl border border-[#72c6b3]/35 bg-[#14302f] px-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#b8f1e5] shadow-[0_10px_24px_rgba(36,150,132,.16)] transition-[transform,background-color,box-shadow,border-color] duration-150 hover:bg-[#1a403d] active:scale-[.97]"
             >
-              <Route className="h-4 w-4" /> Open sprint
+              <Route className="h-4 w-4" /> Создать спринт
             </Button>
             <Button
               onClick={() => openMilestoneDialog()}
               className="signal-button h-11 gap-2 rounded-2xl border border-[#ff9a89]/30 bg-[#e95448] px-4 text-[10px] font-bold uppercase tracking-[.14em] text-white shadow-[0_10px_24px_rgba(233,84,72,.22)] transition-[transform,background-color,box-shadow,border-color] duration-150 hover:bg-[#f26456] hover:shadow-[0_14px_30px_rgba(233,84,72,.3)] active:scale-[.97]"
             >
-              <Plus className="h-4 w-4" /> Set deadline
+              <Plus className="h-4 w-4" /> Задать срок
             </Button>
             <Button
               variant="outline"
               onClick={() => openReminderDialog()}
               className="signal-button h-11 gap-2 rounded-2xl border border-white/[.14] bg-white/[.055] px-4 text-[10px] font-bold uppercase tracking-[.14em] text-white/80 transition-[transform,background-color,box-shadow,border-color] duration-150 hover:border-[#ffc268]/45 hover:bg-[#ffc268]/10 hover:text-white hover:shadow-[0_12px_26px_rgba(0,0,0,.18)] active:scale-[.97]"
             >
-              <Bell className="h-4 w-4" /> Daily reminder
+              <Bell className="h-4 w-4" /> Напоминание
             </Button>
             <Button
               variant="ghost"
               onClick={() => openCabinetDialog()}
               className="signal-button h-11 gap-2 rounded-2xl border border-[#ffc268]/22 bg-[#ffc268]/[.06] px-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#ffe0a5] transition-[transform,background-color,box-shadow,border-color] duration-150 hover:border-[#ffc268]/48 hover:bg-[#ffc268]/12 hover:text-[#fff2cb] hover:shadow-[0_12px_26px_rgba(255,194,104,.12)] active:scale-[.97]"
             >
-              <Archive className="h-4 w-4" /> Add tool
+              <Archive className="h-4 w-4" /> Добавить ресурс
             </Button>
           </div>
         </div>
@@ -1034,28 +1032,27 @@ export default function Cabinet() {
           <div className="relative isolate overflow-hidden flex items-start justify-between gap-4 border-b border-white/[.06] p-6 md:p-7">
             <div className="relative z-10">
               <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#ff9a89]">
-                Period reflections
+                Планы
               </p>
               <h2 className="mt-2 text-2xl font-bold text-white">
-                Sprints & deadlines
+                Спринты и сроки
               </h2>
               <p className="mt-2 text-sm leading-6 text-white/42">
-                Shape a multi-day route when an outcome needs structure. Keep
-                space for recovery, parallel work, and changing priorities.
+                Распредели задачи по дням и оставь время на отдых.
               </p>
             </div>
             <span className="relative z-10 shrink-0 rounded-full border border-[#ffc268]/20 bg-[#ffc268]/[.08] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-[#ffe0a5]">
-              {activeSprints.length + openMilestones.length} open
+              {activeSprints.length + openMilestones.length} в работе
             </span>
           </div>
           <div className="border-b border-white/[.06] bg-[linear-gradient(135deg,rgba(32,112,103,.1),transparent_58%)] p-5 md:p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#72c6b3]">
-                  Flexible routes
+                  В работе
                 </p>
                 <h3 className="mt-1 text-lg font-bold text-white">
-                  Active sprints
+                  Активные спринты
                 </h3>
               </div>
               <Button
@@ -1063,7 +1060,7 @@ export default function Cabinet() {
                 onClick={() => openSprintDialog()}
                 className="signal-button h-9 gap-2 rounded-xl border-[#72c6b3]/25 bg-[#72c6b3]/[.06] px-3 text-[9px] font-bold uppercase tracking-[.13em] text-[#9ee3d5] hover:bg-[#72c6b3]/12"
               >
-                <Plus className="h-3.5 w-3.5" /> Sprint
+                <Plus className="h-3.5 w-3.5" /> Спринт
               </Button>
             </div>
             {activeSprints.length ? (
@@ -1148,10 +1145,10 @@ export default function Cabinet() {
                               <div
                                 key={step.id}
                                 className="min-h-16 bg-[linear-gradient(135deg,rgba(114,198,179,.04),rgba(255,194,104,.035))] px-2 py-2 text-left"
-                                aria-label={`${step.title || "Open day"}, ${format(new Date(`${step.plannedDate}T00:00:00`), "EEEE, MMMM d")}`}
+                                aria-label={`${step.title || "Свободный день"}, ${format(new Date(`${step.plannedDate}T00:00:00`), "EEEE, d MMMM")}`}
                               >
                                 <span className="block font-mono text-[8px] uppercase tracking-[.12em] text-[#ffc268]/60">
-                                  Open ·{" "}
+                                  Открыто ·{" "}
                                   {format(
                                     new Date(`${step.plannedDate}T00:00:00`),
                                     "EEE d",
@@ -1188,7 +1185,7 @@ export default function Cabinet() {
                                 )
                               }
                               className={`min-h-16 px-2 py-2 text-left transition-colors ${complete ? "bg-[#72c6b3]/12" : "bg-[#080e12] hover:bg-[#ffc268]/[.08]"}`}
-                              aria-label={`${complete ? "Reopen" : "Complete"} ${step.title}`}
+                              aria-label={`${complete ? "Открыть снова" : "Завершить"} ${step.title}`}
                             >
                               <span
                                 className={`block font-mono text-[8px] uppercase tracking-[.12em] ${complete ? "text-[#72c6b3]" : "text-[#ffc268]"}`}
@@ -1209,7 +1206,7 @@ export default function Cabinet() {
                       </div>
                       <div className="flex items-center gap-3 px-4 py-3 font-mono text-[8px] uppercase tracking-[.12em] text-white/30 md:px-5">
                         <span>
-                          {completeCount}/{taskSteps} tasks sealed
+                          {completeCount}/{taskSteps} выполнено
                         </span>
                         <span
                           className="h-1 flex-1 overflow-hidden rounded-full bg-white/[.06]"
@@ -1223,10 +1220,10 @@ export default function Cabinet() {
                           />
                         </span>
                         <span>
-                          Due{" "}
+                          Срок{" "}
                           {format(
                             new Date(`${sprint.dueDate}T00:00:00`),
-                            "MMM d",
+                            "d MMM",
                           )}
                         </span>
                       </div>
@@ -1243,7 +1240,7 @@ export default function Cabinet() {
                 <ListChecks className="h-5 w-5 text-[#72c6b3]/65" />
                 <span>
                   <span className="block text-sm font-semibold text-white/68">
-                    No active sprint
+                    Нет активных спринтов
                   </span>
                   <span className="mt-1 block text-xs text-white/32">
                     Sequence the next result into daily closures.
@@ -1343,17 +1340,16 @@ export default function Cabinet() {
                 <div className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-[#ff7868]/50 to-transparent" />
                 <CalendarClock className="mx-auto h-9 w-9 text-[#ff9a89]/50" />
                 <p className="mt-4 text-base font-semibold text-white/70">
-                  No open marks yet.
+                  Нет ближайших сроков.
                 </p>
                 <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-white/36">
-                  Start with one outcome that deserves a week or month of
-                  attention. It can stay flexible.
+                  Укажи результат и дату.
                 </p>
                 <Button
                   onClick={() => openMilestoneDialog()}
                   className="signal-button mt-5 h-10 gap-2 rounded-xl bg-[#e95448] px-4 text-[10px] font-bold uppercase tracking-[.14em] text-white hover:bg-[#f26456]"
                 >
-                  <Plus className="h-4 w-4" /> Set first deadline
+                  <Plus className="h-4 w-4" /> Задать срок
                 </Button>
               </div>
             )}
@@ -1363,7 +1359,7 @@ export default function Cabinet() {
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/[.025]">
                 <span>
                   <span className="block text-[9px] font-bold uppercase tracking-[.18em] text-[#72c6b3]">
-                    Past paths
+                    Архив
                   </span>
                   <span className="mt-1 block text-xs text-white/38">
                     Return to completed or archived sprints and deadlines.
@@ -1394,7 +1390,7 @@ export default function Cabinet() {
                         tasks · due{" "}
                         {format(
                           new Date(`${sprint.dueDate}T00:00:00`),
-                          "MMM d",
+                          "d MMM",
                         )}
                       </p>
                     </div>
@@ -1404,7 +1400,7 @@ export default function Cabinet() {
                       className="signal-button flex items-center gap-1 rounded-lg px-2 py-1.5 text-[8px] text-white/42 hover:bg-white/[.05] hover:text-white"
                       aria-label={`Edit ${sprint.title}`}
                     >
-                      <Pencil className="h-3.5 w-3.5" /> Edit
+                      <Pencil className="h-3.5 w-3.5" /> Изменить
                     </button>
                     <button
                       type="button"
@@ -1438,7 +1434,7 @@ export default function Cabinet() {
                         className="signal-button flex items-center gap-1 rounded-lg px-2 py-1.5 text-[8px] text-white/42 hover:bg-white/[.05] hover:text-white"
                         aria-label={`Edit ${milestone.title}`}
                       >
-                        <Pencil className="h-3.5 w-3.5" /> Edit
+                        <Pencil className="h-3.5 w-3.5" /> Изменить
                       </button>
                       <button
                         type="button"
@@ -1461,17 +1457,16 @@ export default function Cabinet() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#ffc268]">
-                  Quiet returns
+                  Расписание
                 </p>
                 <h2 className="mt-2 text-lg font-bold text-white">
-                  Daily reminders
+                  Напоминания
                 </h2>
               </div>
               <Bell className="h-5 w-5 text-[#ffc268]/75" />
             </div>
             <p className="mt-3 text-xs leading-5 text-white/38">
-              These appear gently when Open Finish is open. They do not push or
-              interrupt outside the app.
+              Появляются только в открытом приложении.
             </p>
             <div className="mt-5 space-y-2">
               {alerts.length ? (
@@ -1523,14 +1518,14 @@ export default function Cabinet() {
                 <div className="rounded-2xl border border-dashed border-white/[.1] bg-white/[.018] px-4 py-5 text-center">
                   <BellOff className="mx-auto h-5 w-5 text-[#ffc268]/45" />
                   <p className="mt-3 text-xs leading-5 text-white/38">
-                    No reminder has to exist until it makes return easier.
+                    Напоминаний пока нет.
                   </p>
                   <button
                     type="button"
                     onClick={() => openReminderDialog()}
                     className="signal-button mt-3 inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-[#ffe0a5] hover:text-white"
                   >
-                    <Plus className="h-3.5 w-3.5" /> Create daily reminder
+                    <Plus className="h-3.5 w-3.5" /> Добавить напоминание
                   </button>
                 </div>
               )}
@@ -1553,16 +1548,16 @@ export default function Cabinet() {
                   aria-hidden="true"
                 />
                 <p className="text-[9px] font-bold uppercase tracking-[.2em]">
-                  Quiet shelf
+                  Ресурсы
                 </p>
               </div>
               <h2 className="mt-3 text-xl font-bold leading-tight text-white">
-                Keep the tools that matter.
+                Инструменты
               </h2>
               <div className="mt-5">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#ffb1a7]">
-                    Course repositories
+                    Репозитории курсов
                   </p>
                   <span className="font-mono text-[8px] uppercase tracking-[.12em] text-white/32">
                     {
@@ -1570,7 +1565,7 @@ export default function Cabinet() {
                         repositoriesByUrl.has(repositoryKey(repository.url)),
                       ).length
                     }
-                    /{COURSE_REPOSITORIES.length} kept
+                    /{COURSE_REPOSITORIES.length} сохранено
                   </span>
                 </div>
                 <div className="mt-2 space-y-2">
@@ -1632,10 +1627,10 @@ export default function Cabinet() {
                             deleteCabinetItem.isPending
                           }
                           aria-pressed={Boolean(selected)}
-                          aria-label={`${selected ? "Remove" : "Keep"} ${repository.title} ${selected ? "from" : "on"} the quick shelf`}
+                          aria-label={`${selected ? "Удалить" : "Keep"} ${repository.title} ${selected ? "from" : "on"} the quick shelf`}
                           className={`signal-button min-w-[4.3rem] rounded-lg border px-2 py-2 text-[7px] font-bold uppercase tracking-[.12em] disabled:opacity-45 ${selected ? "border-[#72c6b3]/24 bg-[#72c6b3]/[.08] text-[#9ee3d5]" : "border-white/[.09] bg-white/[.035] text-white/42 hover:border-[#ffc268]/30 hover:text-[#ffe0a5]"}`}
                         >
-                          {selected ? "Kept" : "Keep"}
+                          {selected ? "Сохранено" : "Сохранить"}
                         </button>
                       </div>
                     );
@@ -1654,10 +1649,10 @@ export default function Cabinet() {
               <div className="mt-5 border-t border-white/[.08] pt-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[8px] font-bold uppercase tracking-[.18em] text-[#ffe0a5]/70">
-                    Saved links
+                    Сохранённые ссылки
                   </p>
                   <span className="font-mono text-[8px] text-white/28">
-                    {cabinetLinks.length} total
+                    {cabinetLinks.length} всего
                   </span>
                 </div>
                 {otherCabinetLinks.length ? (
@@ -1727,7 +1722,7 @@ export default function Cabinet() {
               {cabinetNotes.length > 0 && (
                 <details className="mt-4 rounded-xl border border-white/[.08] bg-black/[.14]">
                   <summary className="signal-button flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-[8px] font-bold uppercase tracking-[.14em] text-white/40">
-                    Quiet notes
+                    Заметки
                     <span className="font-mono text-white/28">
                       {cabinetNotes.length}
                     </span>
@@ -1760,14 +1755,14 @@ export default function Cabinet() {
                   onClick={() => openCabinetDialog()}
                   className="signal-button h-10 gap-2 rounded-xl bg-[#ffc268] text-[9px] font-bold uppercase tracking-[.12em] text-[#17120a] shadow-[0_10px_24px_rgba(255,194,104,.16)] hover:bg-[#ffd486]"
                 >
-                  <Plus className="h-3.5 w-3.5" /> Add tool
+                  <Plus className="h-3.5 w-3.5" /> Добавить ресурс
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => openCabinetDialog(null, null, "repository")}
                   className="signal-button h-10 gap-2 rounded-xl border-[#ff8b7c]/20 bg-[#ff7868]/[.06] text-[9px] font-bold uppercase tracking-[.12em] text-[#ffb1a7] hover:bg-[#ff7868]/10 hover:text-white"
                 >
-                  <Github className="h-3.5 w-3.5" /> Add repo
+                  <Github className="h-3.5 w-3.5" /> Добавить репозиторий
                 </Button>
               </div>
             </div>
@@ -1784,14 +1779,13 @@ export default function Cabinet() {
         />
         <div className="relative z-10 border-b border-white/[.06] p-6 md:p-7">
           <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#ff9a89]">
-            Session traces
+            Записи
           </p>
           <h2 className="mt-2 text-2xl font-bold text-white">
-            Notes that make the next return lighter
+            Заметки к занятиям
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-white/42">
-            These are optional notes from finished sessions. They stay quiet
-            until a detail, learning, or next step is worth finding again.
+            Здесь можно найти свои выводы и планы на следующий раз.
           </p>
         </div>
       </section>
@@ -1897,14 +1891,14 @@ export default function Cabinet() {
                 onClick={() => setDialog(null)}
                 className="text-white/55"
               >
-                Cancel
+                Отмена
               </Button>
               <Button
                 type="submit"
                 disabled={createAlert.isPending || updateAlert.isPending}
                 className="signal-button bg-[#e95448] text-white hover:bg-[#f26456]"
               >
-                {editingAlert ? "Save" : "Set reminder"}
+                {editingAlert ? "Сохранить" : "Set reminder"}
               </Button>
             </div>
           </form>
@@ -1998,7 +1992,7 @@ export default function Cabinet() {
                 />
               </label>
               <label className="block space-y-2">
-                <Label>Due</Label>
+                <Label>Срок</Label>
                 <Input
                   type="date"
                   required
@@ -2069,7 +2063,7 @@ export default function Cabinet() {
                     onClick={() => addSprintStep("buffer")}
                     className="h-9 gap-2 rounded-xl border-[#ffc268]/20 text-[9px] font-bold uppercase tracking-[.12em] text-[#ffe0a5]/75 hover:bg-[#ffc268]/10"
                   >
-                    <Pause className="h-3.5 w-3.5" /> Open day
+                    <Pause className="h-3.5 w-3.5" /> Свободный день
                   </Button>
                   <Button
                     type="button"
@@ -2147,7 +2141,7 @@ export default function Cabinet() {
                             ? "Optional note for this open day"
                             : "Task to close"
                         }
-                        aria-label={`${buffer ? "Open day" : "Task"} ${index + 1} title`}
+                        aria-label={`${buffer ? "Свободный день" : "Task"} ${index + 1} title`}
                       />
                       <Input
                         type="date"
@@ -2183,7 +2177,7 @@ export default function Cabinet() {
                         aria-label={`Route item ${index + 1} type`}
                       >
                         <option value="task">Task</option>
-                        <option value="buffer">Open day</option>
+                        <option value="buffer">Свободный день</option>
                       </select>
                       <button
                         type="button"
@@ -2226,7 +2220,7 @@ export default function Cabinet() {
                   onClick={() => setDialog(null)}
                   className="text-white/55"
                 >
-                  Cancel
+                  Отмена
                 </Button>
                 <Button
                   type="submit"
@@ -2234,7 +2228,7 @@ export default function Cabinet() {
                   className="signal-button gap-2 bg-[#287d71] text-white hover:bg-[#319686]"
                 >
                   <Route className="h-4 w-4" />{" "}
-                  {editingSprint ? "Save changes" : "Open sprint"}
+                  {editingSprint ? "Save changes" : "Создать спринт"}
                 </Button>
               </div>
             </div>
@@ -2302,7 +2296,7 @@ export default function Cabinet() {
                   }
                   className="h-11 w-full rounded-xl border border-white/10 bg-white/[.04] px-3 text-sm text-white"
                 >
-                  <option value="week">This week</option>
+                  <option value="week">За неделю</option>
                   <option value="month">This month</option>
                   <option value="custom">Personal date</option>
                 </select>
@@ -2329,7 +2323,7 @@ export default function Cabinet() {
                 onClick={() => setDialog(null)}
                 className="text-white/55"
               >
-                Cancel
+                Отмена
               </Button>
               <Button
                 type="submit"
@@ -2480,7 +2474,7 @@ export default function Cabinet() {
                   className="text-[#ff9a89]/72 hover:bg-[#ff7868]/10 hover:text-[#ffb1a7]"
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
-                  {deleteCabinetItem.isPending ? "Removing…" : "Remove"}
+                  {deleteCabinetItem.isPending ? "Removing…" : "Удалить"}
                 </Button>
               ) : (
                 <span />
@@ -2492,7 +2486,7 @@ export default function Cabinet() {
                   onClick={() => setDialog(null)}
                   className="text-white/55"
                 >
-                  Cancel
+                  Отмена
                 </Button>
                 <Button
                   type="submit"
@@ -2581,7 +2575,7 @@ export default function Cabinet() {
                   onClick={() => setReflectionOpen(false)}
                   className="text-white/55"
                 >
-                  Cancel
+                  Отмена
                 </Button>
                 <Button
                   type="button"

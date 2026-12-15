@@ -149,7 +149,7 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
             }
             className="gap-2 rounded-2xl bg-red-600 text-white hover:bg-red-500"
           >
-            <RefreshCw className="h-4 w-4" /> Retry
+            <RefreshCw className="h-4 w-4" /> Повторить
           </Button>
         </div>
       </div>
@@ -176,19 +176,18 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
               aria-hidden="true"
               className="h-8 w-8 shrink-0 rotate-180 object-contain opacity-90 grayscale brightness-[1.8] contrast-[.72] drop-shadow-[0_0_10px_rgba(255,139,124,.16)]"
             />
-            Independent momentum
+            Регулярность
           </div>
-          {embedded ? <h2 className="text-3xl font-bold tracking-tight text-white">Return streaks</h2> : <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">Streaks</h1>}
+          {embedded ? <h2 className="text-3xl font-bold tracking-tight text-white">Серии занятий</h2> : <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">Streaks</h1>}
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/48">
-            Each direction has its own rhythm. Open a line to read its recent
-            returns, then close it again when you only need the current state.
+            Выбери занятие, чтобы посмотреть его историю.
           </p>
 
           {activities.length > 0 && (
             <div className="mt-6 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-2xl border border-white/[.09] bg-black/[.16] px-3 py-3 backdrop-blur-sm">
                 <span className="block text-[8px] font-bold uppercase tracking-[.14em] text-white/38">
-                  Open lines
+                  Занятий
                 </span>
                 <strong className="mt-1.5 block text-xl font-semibold tabular-nums text-white">
                   {openLines}
@@ -196,18 +195,18 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
               </div>
               <div className="rounded-2xl border border-[#ff9b84]/18 bg-[#ff7868]/[.06] px-3 py-3 backdrop-blur-sm">
                 <span className="block text-[8px] font-bold uppercase tracking-[.14em] text-[#ffb1a7]/70">
-                  Strongest
+                  Лучшая серия
                 </span>
                 <strong className="mt-1.5 block text-xl font-semibold tabular-nums text-white">
-                  {strongestCurrentLine}d
+                  {strongestCurrentLine} дн.
                 </strong>
               </div>
               <div className="rounded-2xl border border-[#ffc268]/18 bg-[#ffc268]/[.06] px-3 py-3 backdrop-blur-sm">
                 <span className="block text-[8px] font-bold uppercase tracking-[.14em] text-[#ffe0a5]/70">
-                  Best record
+                  Рекорд
                 </span>
                 <strong className="mt-1.5 block text-xl font-semibold tabular-nums text-white">
-                  {longestRecordedLine}d
+                  {longestRecordedLine} дн.
                 </strong>
               </div>
             </div>
@@ -235,14 +234,14 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
           <div className="flex items-center justify-between gap-4 border-b border-[#8fd1cd]/12 px-1 pb-3">
             <div>
               <p className="font-mono text-[8px] font-bold uppercase tracking-[.2em] text-[#a9dfd9]">
-                Activity lines
+                По занятиям
               </p>
               <p className="mt-1 text-[11px] text-white/38">
-                Twelve-week paths · open a channel for its day-level read.
+                Последние 12 недель
               </p>
             </div>
             <span className="hidden text-[9px] font-bold uppercase tracking-[.14em] text-white/30 sm:block">
-              {activities.length} directions
+              {activities.length} занятий
             </span>
           </div>
 
@@ -276,12 +275,12 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
               : null;
             const returnLabel =
               returnGap === null
-                ? "No return yet"
+                ? "Пока нет записей"
                 : returnGap === 0
-                  ? "Logged today"
+                  ? "Сегодня"
                   : returnGap === 1
-                    ? "Last return yesterday"
-                    : `Last return ${returnGap}d ago`;
+                    ? "Вчера"
+                    : `С последнего занятия · ${returnGap} дн.`;
             const isExpanded = expandedActivityId === activity.id;
             const detailId = `streak-detail-${activity.id}`;
 
@@ -322,7 +321,7 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
                               : "text-white/24"
                           }
                         >
-                          {activity.activityType}
+                          {activity.activityType === "sport" ? "спорт" : activity.activityType === "friction" ? "потери" : "практика"}
                         </span>
                         <span className="text-[#ffc268]/68">{returnLabel}</span>
                       </span>
@@ -333,23 +332,23 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
                     <span className="grid grid-cols-3 gap-1.5 sm:gap-2">
                       <span className="min-w-[4.5rem] rounded-xl border border-[#ff9b84]/18 bg-[#ff7868]/[.07] px-2.5 py-2 text-center">
                         <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-[#ffb1a7]/68">
-                          current
+                          сейчас
                         </span>
                         <strong className="mt-0.5 block text-base font-semibold tabular-nums text-white">
-                          {streak?.currentStreak ?? 0}d
+                          {streak?.currentStreak ?? 0} дн.
                         </strong>
                       </span>
                       <span className="min-w-[4.5rem] rounded-xl border border-white/[.07] bg-black/[.12] px-2.5 py-2 text-center">
                         <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-white/34">
-                          best
+                          рекорд
                         </span>
                         <strong className="mt-0.5 block text-base font-semibold tabular-nums text-white">
-                          {streak?.longestStreak ?? 0}d
+                          {streak?.longestStreak ?? 0} дн.
                         </strong>
                       </span>
                       <span className="min-w-[4.5rem] rounded-xl border border-white/[.07] bg-black/[.12] px-2.5 py-2 text-center">
                         <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-white/34">
-                          active
+                          дней
                         </span>
                         <strong className="mt-0.5 block text-base font-semibold tabular-nums text-white">
                           {activeDays}
@@ -380,7 +379,7 @@ export default function Streaks({ embedded = false }: { embedded?: boolean }) {
                               Path signal · 12 weeks
                             </span>
                             <span className="text-[9px] font-semibold tabular-nums text-white/62">
-                              {activeWeeks}/{WEEKS_TO_SHOW} active
+                              {activeWeeks}/{WEEKS_TO_SHOW} дней
                             </span>
                           </div>
                           <div className="mt-3 grid grid-cols-12 gap-1.5">

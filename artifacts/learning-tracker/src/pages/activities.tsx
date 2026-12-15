@@ -78,12 +78,15 @@ const PRESET_COLORS = [
 const WEEKDAY_LABELS = ["M", "T", "W", "T", "F", "S", "S"];
 
 function compactDuration(minutes: number) {
-  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 60) return `${minutes} мин`;
   const hours = Math.floor(minutes / 60);
   const remainder = minutes % 60;
-  return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
+  return remainder ? `${hours} ч ${remainder} мин` : `${hours} ч`;
 }
 
+const categoryName: Record<string, string> = {
+  Learning:"Учёба", Fitness:"Фитнес", Creative:"Творчество", Practice:"Практика", Reading:"Чтение", Meditation:"Медитация", Work:"Работа", Sport:"Спорт", Strength:"Силовые", Running:"Бег", Cycling:"Велосипед", Swimming:"Плавание", Mobility:"Подвижность", Outdoors:"На улице", Friction:"Потери времени", Other:"Другое",
+};
 const CATEGORIES = [
   "Learning",
   "Fitness",
@@ -156,6 +159,7 @@ export default function Activities() {
         [
           activity.name,
           activity.category,
+          categoryName[activity.category] ?? "",
           activity.currentThread,
           activity.purpose,
         ]
@@ -260,7 +264,7 @@ export default function Activities() {
         { id: editingActivity.id, data: formData },
         {
           onSuccess: () => {
-            toast({ title: "Activity updated!" });
+            toast({ title: "Изменения сохранены" });
             refreshActivitySurfaces();
             setDialogOpen(false);
           },
@@ -277,7 +281,7 @@ export default function Activities() {
         { data: formData },
         {
           onSuccess: () => {
-            toast({ title: "Activity created!" });
+            toast({ title: "Занятие создано" });
             refreshActivitySurfaces();
             setDialogOpen(false);
           },
@@ -299,7 +303,7 @@ export default function Activities() {
       { id: deletingActivity.id },
       {
         onSuccess: () => {
-          toast({ title: "Activity deleted" });
+          toast({ title: "Занятие удалено" });
           refreshActivitySurfaces();
           setDeleteDialogOpen(false);
           setDeletingActivity(null);
@@ -341,15 +345,13 @@ export default function Activities() {
                   className="h-8 w-8 shrink-0 opacity-90"
                   animate={false}
                 />
-                <span>Practice field</span>
+                <span>За неделю</span>
               </div>
               <h1 className="text-3xl font-semibold tracking-[-.035em] text-white md:text-4xl">
-                Activities, seen as a living field.
+                Занятия
               </h1>
               <p className="mt-3 max-w-lg text-sm leading-6 text-white/52">
-                Each direction holds its own pace. The field below turns this
-                week&apos;s real return into a quieter view of where your time
-                went.
+                Распределение времени по занятиям.
               </p>
               <Button
                 onClick={openCreateDialog}
@@ -357,7 +359,7 @@ export default function Activities() {
                 data-testid="button-create-activity"
               >
                 <Plus className="h-4 w-4" />
-                New direction
+                Добавить занятие
               </Button>
             </div>
           </div>
@@ -370,11 +372,10 @@ export default function Activities() {
             <Sparkles className="h-6 w-6" />
           </div>
           <h2 className="mt-5 text-xl font-semibold text-white">
-            Begin with one direction.
+            Добавь первое занятие
           </h2>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/44">
-            A direction can be a skill, a project, a sport, or simply a place
-            you intend to return to.
+            Например, проект, чтение или тренировку.
           </p>
           <Button
             onClick={openCreateDialog}
@@ -382,7 +383,7 @@ export default function Activities() {
             data-testid="button-create-first"
           >
             <Plus className="mr-2 h-4 w-4" />
-            Create direction
+            Создать занятие
           </Button>
         </section>
       ) : (
@@ -395,10 +396,10 @@ export default function Activities() {
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#ffb1a7]">
-                    Direction constellation
+                    Занятия
                   </p>
                   <p className="mt-1 text-sm text-white/46">
-                    A node brightens with its real weekly return.
+                    Яркость показывает активность за неделю.
                   </p>
                 </div>
                 <span className="rounded-full border border-white/[.09] bg-white/[.035] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.13em] text-white/52">
@@ -478,12 +479,12 @@ export default function Activities() {
 
             <aside className="relative overflow-hidden rounded-[1.75rem] border border-white/[.09] bg-[#0d1520]/[.72] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.04)] backdrop-blur-[2px] md:p-6">
               <div className="relative z-10 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.2em] text-[#72c6b3]">
-                <Flame className="h-3.5 w-3.5" /> Week at a glance
+                <Flame className="h-3.5 w-3.5" /> За неделю
               </div>
               <div className="relative z-10 mt-6 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-white/[.07] bg-black/12 p-3.5">
                   <p className="text-[8px] font-bold uppercase tracking-[.16em] text-white/36">
-                    Practice
+                    Практика
                   </p>
                   <p className="mt-2 text-2xl font-semibold tabular-nums text-white">
                     {compactDuration(practiceWeekMinutes)}
@@ -491,7 +492,7 @@ export default function Activities() {
                 </div>
                 <div className="rounded-2xl border border-[#72c6b3]/[.14] bg-[#72c6b3]/[.045] p-3.5">
                   <p className="text-[8px] font-bold uppercase tracking-[.16em] text-[#8bd2c2]/70">
-                    Sport
+                    Спорт
                   </p>
                   <p className="mt-2 text-2xl font-semibold tabular-nums text-white">
                     {compactDuration(sportWeekMinutes)}
@@ -500,7 +501,7 @@ export default function Activities() {
               </div>
               <div className="relative z-10 mt-4 border-t border-white/[.06] pt-4">
                 <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[.15em] text-white/38">
-                  <span>Field coverage</span>
+                  <span>Охват</span>
                   <span className="text-white/72">
                     {totalWeekTarget
                       ? Math.min(
@@ -524,13 +525,13 @@ export default function Activities() {
               </div>
               <div className="relative z-10 mt-4 border-t border-white/[.06] pt-4">
                 <div className="mb-2 flex items-center justify-between text-[8px] font-bold uppercase tracking-[.16em] text-white/34">
-                  <span>Weekly read</span>
-                  <span className="text-[#8bd2c2]/70">Aggregate</span>
+                  <span>Итоги недели</span>
+                  <span className="text-[#8bd2c2]/70">Всего</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="rounded-xl border border-white/[.06] bg-black/[.12] px-2.5 py-2">
                     <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-white/32">
-                      Active
+                      Активных
                     </span>
                     <strong className="mt-1 block text-sm font-semibold tabular-nums text-white/90">
                       {activeDirectionsThisWeek}
@@ -538,7 +539,7 @@ export default function Activities() {
                   </div>
                   <div className="rounded-xl border border-white/[.06] bg-black/[.12] px-2.5 py-2">
                     <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-white/32">
-                      Pace
+                      В день
                     </span>
                     <strong className="mt-1 block text-sm font-semibold tabular-nums text-white/90">
                       {compactDuration(dailyPracticePace)}
@@ -546,7 +547,7 @@ export default function Activities() {
                   </div>
                   <div className="rounded-xl border border-white/[.06] bg-black/[.12] px-2.5 py-2">
                     <span className="block text-[7px] font-bold uppercase tracking-[.12em] text-white/32">
-                      Peak
+                      Максимум
                     </span>
                     <strong className="mt-1 block text-sm font-semibold tabular-nums text-white/90">
                       {compactDuration(peakWeeklyReturn)}
@@ -560,7 +561,7 @@ export default function Activities() {
               >
                 <span className="relative z-10 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#72c6b3] shadow-[0_0_9px_rgba(114,198,179,.88)]" />
-                  Open analysis
+                  Аналитика
                 </span>
                 <ArrowUpRight className="relative z-10 h-4 w-4" />
               </Link>
@@ -572,14 +573,14 @@ export default function Activities() {
             <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div
                 className="flex flex-wrap gap-2"
-                aria-label="Filter directions"
+                aria-label="Фильтр занятий"
               >
                 {(
                   [
-                    ["all", "All directions"],
-                    ["practice", "Practice"],
-                    ["sport", "Sport"],
-                    ["friction", "Friction"],
+                    ["all", "Все занятия"],
+                    ["practice", "Практика"],
+                    ["sport", "Спорт"],
+                    ["friction", "Потери времени"],
                   ] as const
                 ).map(([value, label]) => (
                   <button
@@ -603,11 +604,11 @@ export default function Activities() {
               </div>
               <label className="group flex h-10 min-w-0 items-center gap-2.5 rounded-xl border border-white/[.08] bg-black/12 px-3 text-white/38 transition-colors focus-within:border-[#ffb1a7]/35 focus-within:text-[#ffb1a7] lg:w-72">
                 <Search className="h-3.5 w-3.5" />
-                <span className="sr-only">Search activities</span>
+                <span className="sr-only">Поиск занятий</span>
                 <input
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="Find a direction"
+                  placeholder="Найти занятие"
                   className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/26"
                 />
               </label>
@@ -618,10 +619,10 @@ export default function Activities() {
             <section className="rounded-[2rem] border border-dashed border-white/[.12] bg-[#0d1520]/72 px-6 py-14 text-center">
               <Search className="mx-auto h-7 w-7 text-white/24" />
               <h2 className="mt-3 text-lg font-semibold text-white">
-                No direction matches this view.
+                Занятий не найдено
               </h2>
               <p className="mt-2 text-sm text-white/42">
-                Try a different filter or clear the search line.
+                Измени фильтр или очисти поиск.
               </p>
               <Button
                 variant="outline"
@@ -631,7 +632,7 @@ export default function Activities() {
                 }}
                 className="mt-5 rounded-xl border-white/10 bg-white/[.04] text-white"
               >
-                Clear view
+                Сбросить
               </Button>
             </section>
           ) : (
@@ -720,7 +721,7 @@ export default function Activities() {
                             </span>
                           </div>
                           <p className="mt-1 text-[9px] font-bold uppercase tracking-[.15em] text-white/33">
-                            {activity.category}
+                            {categoryName[activity.category] ?? activity.category}
                           </p>
                           <p className="mt-3 max-w-xl text-sm leading-5 text-white/52">
                             {thread}
@@ -851,12 +852,12 @@ export default function Activities() {
         >
           <DialogHeader>
             <DialogTitle className="mb-1 text-2xl font-bold tracking-wide text-white">
-              {editingActivity ? "Edit Activity" : "New Activity"}
+              {editingActivity ? "Изменить занятие" : "Новое занятие"}
             </DialogTitle>
             <DialogDescription className="text-white/40 uppercase tracking-widest text-[10px] font-bold">
               {editingActivity
-                ? "Update your activity details"
-                : "Create a new activity to track"}
+                ? "Измени параметры занятия"
+                : "Что будем отслеживать?"}
             </DialogDescription>
           </DialogHeader>
 
@@ -866,7 +867,7 @@ export default function Activities() {
                 htmlFor="name"
                 className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
               >
-                Name
+                Название
               </Label>
               <Input
                 id="name"
@@ -874,7 +875,7 @@ export default function Activities() {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                placeholder="e.g., Katana Practice"
+                placeholder="Например, математика"
                 required
                 className="h-11 rounded-xl border-white/10 bg-white/5 text-sm text-white placeholder:text-white/20 focus-visible:ring-red-500"
                 data-testid="input-name"
@@ -883,14 +884,14 @@ export default function Activities() {
 
             <div className="space-y-2">
               <Label className="text-[10px] font-bold uppercase tracking-widest text-white/40">
-                Counts as
+                Тип занятия
               </Label>
               <div className="grid grid-cols-1 gap-2 rounded-2xl border border-white/[.07] bg-white/[.025] p-1.5 md:grid-cols-3">
                 {(
                   [
-                    ["practice", Target, "Practice / work"],
-                    ["sport", Dumbbell, "Sport / movement"],
-                    ["friction", Flame, "Friction / drift"],
+                    ["practice", Target, "Практика"],
+                    ["sport", Dumbbell, "Спорт"],
+                    ["friction", Flame, "Потери времени"],
                   ] as const
                 ).map(([value, Icon, label]) => (
                   <button
@@ -928,9 +929,7 @@ export default function Activities() {
                 ))}
               </div>
               <p className="text-[10px] leading-4 text-white/28">
-                Sport strengthens the positive day total. Friction stays visible
-                as time that reduced the clean balance without changing
-                productive goals.
+                Спорт учитывается отдельно. Потери времени не влияют на цель занятия.
               </p>
             </div>
 
@@ -940,7 +939,7 @@ export default function Activities() {
                   htmlFor="category"
                   className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
                 >
-                  Category
+                  Категория
                 </Label>
                 <select
                   id="category"
@@ -953,7 +952,7 @@ export default function Activities() {
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
-                      {cat}
+                      {categoryName[cat] ?? cat}
                     </option>
                   ))}
                 </select>
@@ -964,7 +963,7 @@ export default function Activities() {
                   htmlFor="target"
                   className="text-[10px] uppercase tracking-widest text-white/40 font-bold"
                 >
-                  Daily Target (min)
+                  Цель на день, мин
                 </Label>
                 <Input
                   id="target"
@@ -985,7 +984,7 @@ export default function Activities() {
 
             <div className="space-y-2">
               <Label className="text-[10px] font-bold uppercase tracking-widest text-white/40">
-                Icon
+                Значок
               </Label>
               <div className="grid grid-cols-10 gap-1.5 rounded-2xl border border-white/[.07] bg-white/[.02] p-2">
                 {ACTIVITY_ICON_OPTIONS.map((option) => {
@@ -1015,9 +1014,9 @@ export default function Activities() {
 
             <details className="group rounded-2xl border border-white/[.07] bg-white/[.02]">
               <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-white/40">
-                Direction context{" "}
+                Подробности{" "}
                 <span className="normal-case tracking-normal text-white/20">
-                  optional · open
+                  необязательно
                 </span>
               </summary>
               <div className="grid gap-3 border-t border-white/[.06] p-3">
@@ -1031,7 +1030,7 @@ export default function Activities() {
                   }
                   maxLength={280}
                   rows={2}
-                  placeholder="Why does this direction matter?"
+                  placeholder="Зачем ты этим занимаешься?"
                   className="resize-none rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/25"
                 />
                 <Textarea
@@ -1044,7 +1043,7 @@ export default function Activities() {
                   }
                   maxLength={160}
                   rows={2}
-                  placeholder="What thread is currently open?"
+                  placeholder="Над чем работаешь сейчас?"
                   className="resize-none rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/25"
                 />
                 <Textarea
@@ -1057,7 +1056,7 @@ export default function Activities() {
                   }
                   maxLength={280}
                   rows={2}
-                  placeholder="What would visible movement look like?"
+                  placeholder="Как заметишь прогресс?"
                   className="resize-none rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/25"
                 />
               </div>
@@ -1067,7 +1066,7 @@ export default function Activities() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <Label className="text-[10px] font-bold uppercase tracking-widest text-white/40">
-                    Icon tone
+                    Цвет значка
                   </Label>
                   <p className="mt-1 text-[10px] leading-4 text-white/28">
                     Add a second color to split an activity&apos;s icon 50 / 50.
@@ -1086,7 +1085,7 @@ export default function Activities() {
 
               <div>
                 <p className="mb-2 text-[9px] font-bold uppercase tracking-[.14em] text-white/34">
-                  Primary
+                  Основной
                 </p>
                 <div className="grid grid-cols-8 gap-2">
                   {PRESET_COLORS.map((color) => (
@@ -1117,7 +1116,7 @@ export default function Activities() {
               <div>
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <p className="text-[9px] font-bold uppercase tracking-[.14em] text-white/34">
-                    Second color · optional
+                    Второй цвет
                   </p>
                   {formData.secondaryColor && (
                     <button
@@ -1127,7 +1126,7 @@ export default function Activities() {
                       }
                       className="text-[9px] font-bold uppercase tracking-[.13em] text-white/34 transition-colors hover:text-[#ffb1a7]"
                     >
-                      Single tone
+                      Один цвет
                     </button>
                   )}
                 </div>
@@ -1176,7 +1175,7 @@ export default function Activities() {
                 className="flex-1 rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 text-white backdrop-blur-xl"
                 data-testid="button-cancel"
               >
-                Cancel
+                Отмена
               </Button>
               <Button
                 type="submit"
@@ -1184,7 +1183,7 @@ export default function Activities() {
                 className="flex-1 rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white shadow-lg hover:shadow-red-500/25 border-0 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 data-testid="button-submit"
               >
-                {editingActivity ? "Update" : "Create"}
+                {editingActivity ? "Обновить" : "Создать"}
               </Button>
             </div>
           </form>
@@ -1199,11 +1198,10 @@ export default function Activities() {
         >
           <AlertDialogHeader>
             <AlertDialogTitle className="text-2xl font-bold text-red-500">
-              Delete Activity?
+              Удалить занятие?
             </AlertDialogTitle>
             <AlertDialogDescription className="text-white/40 text-sm mt-2">
-              This will permanently delete "{deletingActivity?.name}" and all
-              associated logs.
+              Занятие «{deletingActivity?.name}» и все его записи будут удалены безвозвратно.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="mt-8 gap-4">
@@ -1211,14 +1209,14 @@ export default function Activities() {
               className="rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 text-white"
               data-testid="button-cancel-delete"
             >
-              Cancel
+              Отмена
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="rounded-2xl h-12 uppercase tracking-wider text-[11px] font-bold bg-red-900/50 border border-red-500/50 text-red-400 hover:bg-red-900/80 backdrop-blur-xl"
               data-testid="button-confirm-delete"
             >
-              Delete
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

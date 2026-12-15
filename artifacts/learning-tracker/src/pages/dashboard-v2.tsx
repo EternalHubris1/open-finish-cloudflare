@@ -97,7 +97,7 @@ const MOMENTUM_PALETTES = {
 function minutesLabel(minutes: number) {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  return hours ? `${hours}h${rest ? ` ${rest}m` : ""}` : `${rest}m`;
+  return hours ? `${hours} ч${rest ? ` ${rest} мин` : ""}` : `${rest} мин`;
 }
 
 function intensityIndex(minutes: number) {
@@ -185,10 +185,10 @@ function momentumSeries(days: CalendarDay[]) {
 function momentumStatus(values: number[]) {
   const current = values.at(-1) ?? 0;
   const previous = values.at(-2) ?? 0;
-  if (current < 0.22) return "Momentum is quiet";
-  if (current - previous > 0.08) return "Momentum is building";
-  if (previous - current > 0.12) return "Momentum is softening";
-  return "Momentum is holding";
+  if (current < 0.22) return "Пауза";
+  if (current - previous > 0.08) return "Темп растёт";
+  if (previous - current > 0.12) return "Темп снижается";
+  return "Стабильный темп";
 }
 
 function previewCalendar(): CalendarDay[] {
@@ -273,7 +273,7 @@ function TodaySessionsList({
           id="today-sessions-heading"
           className={`text-[9px] font-bold uppercase tracking-[.2em] ${light ? "text-black/45" : "text-white/40"}`}
         >
-          Today’s sessions
+          Сегодня
         </p>
         <span
           className={`text-[10px] font-semibold tabular-nums ${light ? "text-black/45" : "text-white/40"}`}
@@ -317,7 +317,7 @@ function TodaySessionsList({
                     <span
                       className={`block truncate text-xs font-semibold ${light ? "text-black/70" : "text-white/75"}`}
                     >
-                      {activity?.name ?? "Activity"}
+                      {activity?.name ?? "Занятие"}
                     </span>
                     {log.notes && (
                       <span
@@ -341,13 +341,13 @@ function TodaySessionsList({
         <div className="mt-3 flex items-center gap-2.5">
           <SamuraiStatusIcon
             status="pause"
-            label="No sessions marked yet"
+            label="Записей пока нет"
             className="h-8 w-8 opacity-65"
           />
           <p
             className={`text-xs leading-5 ${light ? "text-black/35" : "text-white/30"}`}
           >
-            No sessions marked yet.
+            Записей пока нет.
           </p>
         </div>
       )}
@@ -473,19 +473,19 @@ function Timeline({
               <p
                 className={`text-[9px] font-bold uppercase tracking-[.28em] ${light ? "text-[#91463f]" : "text-[#ff8b7c]"}`}
               >
-                Energy invested
+                Неделя
               </p>
               <h2
                 className={`mt-2 text-xl font-semibold sm:text-2xl md:text-3xl ${light ? "text-[#181719]" : "text-white"}`}
               >
-                Time invested
+                Время занятий
               </h2>
               {lastMarkedDay ? (
                 <div
                   className={`last-marked-summary mt-3 flex flex-wrap items-center gap-2.5 ${light ? "text-[#574e63]" : "text-white/56"}`}
                   aria-label="Last marked day summary"
                 >
-                  <span className="last-marked-label">Last marked</span>
+                  <span className="last-marked-label">Последняя запись</span>
                   <span
                     className={`last-marked-date ${light ? "text-[#322b39]" : "text-white/76"}`}
                   >
@@ -496,17 +496,17 @@ function Timeline({
                   </span>
                   {lastMarkedDay.focusMinutes > 0 && (
                     <span className="last-marked-token last-marked-token-work">
-                      Work {minutesLabel(lastMarkedDay.focusMinutes)}
+                      Работа {minutesLabel(lastMarkedDay.focusMinutes)}
                     </span>
                   )}
                   {lastMarkedDay.sportMinutes > 0 && (
                     <span className="last-marked-token last-marked-token-sport">
-                      Sport {minutesLabel(lastMarkedDay.sportMinutes)}
+                      Спорт {minutesLabel(lastMarkedDay.sportMinutes)}
                     </span>
                   )}
                   {lastMarkedDriftMinutes > 0 && (
                     <span className="last-marked-token last-marked-token-drift">
-                      Drift {minutesLabel(lastMarkedDriftMinutes)}
+                      Потери {minutesLabel(lastMarkedDriftMinutes)}
                     </span>
                   )}
                 </div>
@@ -514,15 +514,11 @@ function Timeline({
                 <p
                   className={`mt-3 text-[10px] font-semibold ${light ? "text-black/38" : "text-white/32"}`}
                 >
-                  No marked work this week
+                  За неделю пока нет записей
                 </p>
               )}
               <p className="sr-only">
-                Weekly summary: {activeDays} active{" "}
-                {activeDays === 1 ? "day" : "days"} of 7,{" "}
-                {minutesLabel(weekTotal)} total time logged, and{" "}
-                {minutesLabel(bestDay)} on the most active day. Sport is tracked
-                separately at {minutesLabel(sportWeekTotal)}.
+                За неделю активных дней {activeDays} из 7. Всего {minutesLabel(weekTotal)}, максимум за день {minutesLabel(bestDay)}. Спорт отдельно · {minutesLabel(sportWeekTotal)}.
               </p>
             </div>
             <div
@@ -538,7 +534,7 @@ function Timeline({
                   {minutesLabel(weekTotal)}
                 </p>
                 <span className="mt-2 block whitespace-nowrap text-[8px] font-bold uppercase tracking-[.12em]">
-                  this week
+                  за неделю
                 </span>
               </div>
               <div
@@ -550,7 +546,7 @@ function Timeline({
                   {activeDays}/7
                 </p>
                 <span className="mt-2 block whitespace-nowrap text-[8px] font-bold uppercase tracking-[.1em]">
-                  active days
+                  активных дней
                 </span>
               </div>
               <div className="px-3 py-3">
@@ -560,7 +556,7 @@ function Timeline({
                   {minutesLabel(bestDay)}
                 </p>
                 <span className="mt-2 block whitespace-nowrap text-[8px] font-bold uppercase tracking-[.12em]">
-                  best day
+                  лучший день
                 </span>
               </div>
             </div>
@@ -578,7 +574,7 @@ function Timeline({
                 {minutesLabel(weekTotal)}
               </p>
               <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.1em]">
-                This week
+                За неделю
               </span>
             </div>
             <div
@@ -590,7 +586,7 @@ function Timeline({
                 {activeDays}/7
               </p>
               <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.08em]">
-                Active days
+                Активных дней
               </span>
             </div>
             <div className="px-2 py-3">
@@ -600,7 +596,7 @@ function Timeline({
                 {minutesLabel(bestDay)}
               </p>
               <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.1em]">
-                Best day
+                Лучший день
               </span>
             </div>
           </div>
@@ -763,17 +759,17 @@ function Timeline({
                               <span
                                 className={`mt-1 block text-[7px] font-bold uppercase tracking-[.11em] ${light ? "text-black/42" : "text-white/42"}`}
                               >
-                                today
+                                сегодня
                               </span>
                             )}
                             {day.sportMinutes > 0 && (
                               <span className="mt-1 block text-[7px] font-semibold leading-none text-[#8bd2c2]">
-                                + {minutesLabel(day.sportMinutes)} sport
+                                + {minutesLabel(day.sportMinutes)} спорт
                               </span>
                             )}
                             {day.restDay && (
                               <span className="mt-1 flex items-center justify-center gap-1 text-[7px] font-semibold uppercase tracking-[.1em] text-[#c2d2e9]">
-                                <MoonStar className="h-2.5 w-2.5" /> rest
+                                <MoonStar className="h-2.5 w-2.5" /> отдых
                               </span>
                             )}
                           </span>
@@ -811,7 +807,7 @@ function Timeline({
                         className={`text-[8px] font-bold uppercase tracking-[.08em] sm:text-[10px] sm:tracking-[.14em] ${selectedDay ? (light ? "text-black/75" : "text-white/80") : light ? "text-black/45" : "text-white/40"}`}
                       >
                         {isToday
-                          ? "Today"
+                          ? "Сегодня"
                           : format(new Date(`${day.date}T00:00:00`), "EEE")}
                       </span>
                     </button>
@@ -823,8 +819,8 @@ function Timeline({
           <div
             className={`mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-bold uppercase tracking-[.12em] ${light ? "text-black/45" : "text-white/40"}`}
           >
-            <span>Time invested</span>
-            <span>Low</span>
+            <span>Время занятий</span>
+            <span>Мало</span>
             {palette.slice(0, 4).map((color) => (
               <span
                 key={color}
@@ -832,21 +828,21 @@ function Timeline({
                 style={{ background: color }}
               />
             ))}
-            <span>High</span>
+            <span>Много</span>
             <span
               className={`mx-1 h-px w-10 ${light ? "bg-[#9d3d36]" : "bg-[#f6b36a]"} shadow-[0_0_8px_currentColor]`}
             />
-            <span>Momentum</span>
+            <span>Темп</span>
             <span className="mx-1 h-1.5 w-8 rounded-full bg-gradient-to-r from-[#3c9f8d] to-[#9ce2cf] shadow-[0_0_8px_rgba(98,188,168,.45)]" />
-            <span>Sport</span>
+            <span>Спорт</span>
             <MoonStar className="ml-1 h-3.5 w-3.5 text-[#c2d2e9]" />
-            <span>Rest day</span>
+            <span>День отдыха</span>
           </div>
           <details
             className={`mt-5 rounded-xl border px-3 py-2 text-xs ${light ? "border-black/10 bg-black/[.025] text-black/60" : "border-white/10 bg-white/[.02] text-white/55"}`}
           >
             <summary className="cursor-pointer font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
-              View weekly data table
+              Таблица за неделю
             </summary>
             <div className="mt-3 max-h-64 overflow-auto rounded-lg border border-current/10">
               <table className="w-full min-w-72 text-left text-xs">
@@ -858,19 +854,19 @@ function Timeline({
                 >
                   <tr>
                     <th scope="col" className="px-3 py-2 font-semibold">
-                      Day
+                      День
                     </th>
                     <th
                       scope="col"
                       className="px-3 py-2 text-right font-semibold"
                     >
-                      Practice time
+                      Занятия
                     </th>
                     <th
                       scope="col"
                       className="px-3 py-2 text-right font-semibold"
                     >
-                      Sport time
+                      Спорт
                     </th>
                   </tr>
                 </thead>
@@ -880,7 +876,7 @@ function Timeline({
                       <th scope="row" className="px-3 py-2 font-medium">
                         {format(
                           new Date(`${day.date}T00:00:00`),
-                          "EEEE, MMM d",
+                          "EEEE, d MMM",
                         )}
                       </th>
                       <td className="px-3 py-2 text-right tabular-nums">
@@ -910,13 +906,13 @@ function Timeline({
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.16em] text-[#ffb1a7]">
-                  <CalendarClock className="h-3.5 w-3.5" /> Deadline signal
+                  <CalendarClock className="h-3.5 w-3.5" /> Ближайший срок
                 </div>
                 <Link
                   href="/reflections"
                   className="signal-button flex items-center gap-1 text-[9px] font-bold uppercase tracking-[.13em] text-white/35 hover:text-white"
                 >
-                  Open cabinet <ArrowUpRight className="h-3 w-3" />
+                  В кабинет <ArrowUpRight className="h-3 w-3" />
                 </Link>
               </div>
               <div className="mt-3 space-y-2">
@@ -945,7 +941,7 @@ function Timeline({
                       due{" "}
                       {format(
                         new Date(`${milestone.dueDate}T00:00:00`),
-                        "MMM d",
+                        "d MMM",
                       )}
                     </span>
                   </p>
@@ -978,7 +974,7 @@ function ActivityPickerDialog({
   open,
   onOpenChange,
   onSelect,
-  title = "Log a session",
+  title = "Записать занятие",
   description = "Choose any direction you worked on. You can add the duration and notes next.",
   ariaLabel = "Activities available for logging",
   frequentActivityIds = [],
@@ -1046,8 +1042,8 @@ function ActivityPickerDialog({
       </span>
       <span className="ml-3 shrink-0 text-right text-[10px] text-white/55">
         {sessionCountByActivity.has(activity.id)
-          ? `${sessionCountByActivity.get(activity.id)} sessions`
-          : "Not started"}
+          ? `${sessionCountByActivity.get(activity.id)} зан.`
+          : "Ещё не начато"}
       </span>
     </button>
   );
@@ -1079,10 +1075,10 @@ function ActivityPickerDialog({
                 >
                   <span>
                     {type === "practice"
-                      ? "Practice"
+                      ? "Практика"
                       : type === "sport"
-                        ? "Sport"
-                        : "Friction"}
+                        ? "Спорт"
+                        : "Потери времени"}
                   </span>
                   <span className="font-normal text-white/45">
                     {group.length}{" "}
@@ -1095,8 +1091,7 @@ function ActivityPickerDialog({
           })}
           {!activities.length && (
             <p className="py-5 text-sm text-white/60">
-              No directions yet. Add an activity in the Activities page to
-              begin.
+              Добавь первое занятие в разделе «Занятия».
             </p>
           )}
         </div>
@@ -1221,7 +1216,7 @@ export default function DashboardV2() {
   const continuation =
     latestContinuationLog?.nextContinuation ?? focus?.currentThread ?? null;
   const continuationSource = latestContinuationLog
-    ? `From a saved session note on ${format(new Date(`${latestContinuationLog.logDate}T00:00:00`), "MMM d")}`
+    ? `From a saved session note on ${format(new Date(`${latestContinuationLog.logDate}T00:00:00`), "d MMM")}`
     : focus?.currentThread
       ? "From this direction’s current thread"
       : null;
@@ -1291,7 +1286,7 @@ export default function DashboardV2() {
           className="mt-6 rounded-full bg-[#e95448]"
         >
           <RefreshCw className="mr-2 h-4 w-4" />
-          Retry
+          Повторить
         </Button>
       </div>
     );
@@ -1299,14 +1294,14 @@ export default function DashboardV2() {
     return (
       <div className="mx-auto max-w-xl p-12 text-center">
         <Target className="mx-auto mb-4 text-white/20" />
-        <h1 className="text-3xl text-white">Choose your first direction</h1>
+        <h1 className="text-3xl text-white">Выбери первое занятие</h1>
         <p className="mt-3 text-white/35">
-          Mastery begins when the first line is drawn.
+          Начни с того, чему хочешь уделять время.
         </p>
         <Link href="/activities">
           <Button className="mt-7 bg-[#e95448]">
             <Plus className="mr-2 h-4 w-4" />
-            Add activity
+            Добавить занятие
           </Button>
         </Link>
       </div>
@@ -1336,7 +1331,7 @@ export default function DashboardV2() {
               onClick={() => void retry()}
               className="shrink-0 text-[10px] font-bold uppercase tracking-widest underline underline-offset-4"
             >
-              Retry
+              Повторить
             </button>
           </div>
         )}
@@ -1393,29 +1388,24 @@ export default function DashboardV2() {
                   ·
                 </span>
                 <span className={light ? "text-black/40" : "text-white/35"}>
-                  Your working line
+                  В фокусе
                 </span>
               </div>
               <h1
-                className={`dashboard-hero-title max-w-3xl text-[2.1rem] font-semibold leading-[.98] tracking-[-.04em] sm:text-5xl md:text-[3.35rem] xl:text-7xl ${light ? "text-[#181719]" : "text-white"}`}
+                className={`dashboard-hero-title max-w-3xl text-[2.1rem] font-semibold leading-[.98] tracking-[-.04em] sm:text-5xl md:text-[3.35rem] xl:text-6xl ${light ? "text-[#181719]" : "text-white"}`}
               >
                 <span className="dashboard-hero-focus">{focus?.name}.</span>
-                <br />
-                <span
-                  className={`dashboard-hero-subline ${light ? "text-black/30" : "text-white/25"}`}
-                >
-                  Continue the line.
-                </span>
+
               </h1>
               <p
                 className={`hero-daily-signal mt-6 hidden max-w-xl text-sm leading-7 sm:block ${light ? "is-light" : ""}`}
               >
                 {todayRestDay && (
                   <span className={light ? "text-[#536987]" : "text-[#c2d2e9]"}>
-                    Rest day marked.{" "}
+                    День отдыха.{" "}
                   </span>
                 )}
-                <span className="hero-daily-signal-copy">Today holds </span>
+                <span className="hero-daily-signal-copy">Сегодня </span>
                 <span className="hero-daily-signal-value">
                   {minutesLabel(
                     practiceMinutesToday(
@@ -1425,33 +1415,29 @@ export default function DashboardV2() {
                   )}
                 </span>{" "}
                 <span className="hero-daily-signal-copy">
-                  of deliberate effort
+                  практики
                   {dashboard.sportMinutesToday > 0 && (
                     <>
                       {" "}
-                      and{" "}
+                      и{" "}
                       <span
                         className={light ? "text-[#246b5a]" : "text-[#8bd2c2]"}
                       >
-                        {minutesLabel(dashboard.sportMinutesToday)} of sport
+                        {minutesLabel(dashboard.sportMinutesToday)} спорта
                       </span>
                     </>
                   )}
-                  . You touched {dashboard.activitiesTodayCompleted}{" "}
-                  {dashboard.activitiesTodayCompleted === 1
-                    ? "direction"
-                    : "directions"}
-                  ; nothing else is owed.
+                  .
                 </span>
               </p>
               <div
                 className={`dashboard-mobile-effort mt-4 rounded-[1.2rem] border px-3.5 py-3 sm:hidden ${light ? "border-black/[.08] bg-black/[.025]" : "border-[#ff8b7c]/18 bg-[#080b10]/48"}`}
-                aria-label={`Today’s deliberate effort: ${minutesLabel(practiceMinutesToday(dashboard.totalMinutesToday, dashboard.sportMinutesToday))}${dashboard.sportMinutesToday > 0 ? ` and ${minutesLabel(dashboard.sportMinutesToday)} of sport` : ""}`}
+                aria-label={`Today’s deliberate effort: ${minutesLabel(practiceMinutesToday(dashboard.totalMinutesToday, dashboard.sportMinutesToday))}${dashboard.sportMinutesToday > 0 ? ` and ${minutesLabel(dashboard.sportMinutesToday)} спорта` : ""}`}
               >
                 <p
                   className={`text-[8px] font-bold uppercase tracking-[.2em] ${light ? "text-black/42" : "text-[#ffb1a7]/70"}`}
                 >
-                  Today’s deliberate effort
+                  Сегодня
                 </p>
                 <div className="mt-2 flex items-end justify-between gap-4">
                   <p
@@ -1467,18 +1453,14 @@ export default function DashboardV2() {
                   <p
                     className={`max-w-28 text-right text-[10px] leading-4 ${light ? "text-black/45" : "text-white/45"}`}
                   >
-                    {dashboard.activitiesTodayCompleted}{" "}
-                    {dashboard.activitiesTodayCompleted === 1
-                      ? "direction"
-                      : "directions"}{" "}
-                    touched
+                    Занятий за день · {dashboard.activitiesTodayCompleted}
                   </p>
                 </div>
                 {dashboard.sportMinutesToday > 0 && (
                   <p
                     className={`mt-3 text-sm ${light ? "text-[#246b5a]" : "text-[#8bd2c2]"}`}
                   >
-                    and {minutesLabel(dashboard.sportMinutesToday)} of sport
+                    Спорт · {minutesLabel(dashboard.sportMinutesToday)}
                   </p>
                 )}
                 {todayRestDay && (
@@ -1498,14 +1480,9 @@ export default function DashboardV2() {
                     data-testid="button-continue"
                   >
                     <Plus className="mr-2 h-4 w-4" />
-                    Continue
+                    Записать занятие
                   </Button>
-                  <p
-                    className={`hidden max-w-sm text-xs leading-6 sm:block ${light ? "text-black/40" : "text-white/35"}`}
-                  >
-                    Choose a direction, then enter the session with fresh
-                    intent.
-                  </p>
+
                   <RestDayToggle
                     date={displayDate}
                     restDay={todayRestDay}
@@ -1531,7 +1508,7 @@ export default function DashboardV2() {
                     <span
                       className={`text-[8px] font-bold uppercase tracking-[.2em] ${light ? "text-black/35" : "text-white/25"}`}
                     >
-                      days moving
+                      дней подряд
                     </span>
                   </div>
                 </div>
@@ -1545,7 +1522,7 @@ export default function DashboardV2() {
                     <span
                       className={`text-[8px] uppercase tracking-widest ${light ? "text-black/30" : "text-white/25"}`}
                     >
-                      {focus?.name} streak
+                      {focus?.name} подряд
                     </span>
                   </div>
                   <div>
@@ -1557,7 +1534,7 @@ export default function DashboardV2() {
                     <span
                       className={`text-[8px] uppercase tracking-widest ${light ? "text-black/30" : "text-white/25"}`}
                     >
-                      rewards earned
+                      наград
                     </span>
                   </div>
                 </div>
@@ -1569,7 +1546,7 @@ export default function DashboardV2() {
         {recentLog && (
           <div className="session-feedback" role="status">
             <span className="session-feedback-pulse" />
-            Momentum received{" "}
+            Записано{" "}
             <strong>{minutesLabel(recentLog.duration)}</strong>
           </div>
         )}
@@ -1590,7 +1567,7 @@ export default function DashboardV2() {
           href="/history?from=dashboard"
           className={`group flex items-center justify-between rounded-2xl border px-5 py-4 text-[10px] font-bold uppercase tracking-[.16em] ${light ? "border-black/10 bg-black/[.025] text-black/45 hover:bg-black/[.05]" : "border-white/[.08] bg-white/[.025] text-white/40 hover:bg-white/[.05]"}`}
         >
-          <span>Open History for composition and long-term patterns</span>
+          <span>Подробнее в истории</span>
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
         </Link>
       </div>
@@ -1599,8 +1576,8 @@ export default function DashboardV2() {
         open={activityPickerOpen}
         onOpenChange={setActivityPickerOpen}
         onSelect={setSelectedActivity}
-        title="Where do you want to continue?"
-        description="Choose a direction within Practice, Sport or Friction. Frequent directions come first in each block; nothing is preselected."
+        title="Какое занятие записать?"
+        description="Частые занятия идут первыми в каждой группе."
         ariaLabel="Frequent and other activities available to continue"
         frequentActivityIds={frequentActivityIds}
         sessionCountByActivity={sessionCountByActivity}

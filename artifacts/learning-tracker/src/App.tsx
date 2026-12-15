@@ -70,7 +70,7 @@ function LoginScreen({ onAuthenticated }: { onAuthenticated: () => void }) {
         const body = (await response.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(body?.error ?? "Password could not be verified");
+        throw new Error(body?.error ?? "Не удалось проверить пароль");
       }
       setPassword("");
       onAuthenticated();
@@ -78,7 +78,7 @@ function LoginScreen({ onAuthenticated }: { onAuthenticated: () => void }) {
       setError(
         reason instanceof Error
           ? reason.message
-          : "Password could not be verified",
+          : "Не удалось проверить пароль",
       );
     } finally {
       setSubmitting(false);
@@ -93,24 +93,23 @@ function LoginScreen({ onAuthenticated }: { onAuthenticated: () => void }) {
           <LockKeyhole className="h-5 w-5" />
         </div>
         <p className="mt-7 text-[9px] font-bold uppercase tracking-[.24em] text-[#ff9a89]">
-          Eternal Dodjo · private workspace
+          Eternal Dodjo
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-.04em] text-white">
-          Continue your line.
+          Вход
         </h1>
         <p className="mt-3 text-sm leading-7 text-white/50">
-          Enter the workspace password to view your directions, sessions, and
-          notes.
+          Введи пароль для доступа к занятиям и заметкам.
         </p>
         <form className="mt-7 space-y-4" onSubmit={submit}>
           <label className="block">
-            <span className="sr-only">Workspace password</span>
+            <span className="sr-only">Пароль</span>
             <Input
               autoComplete="current-password"
               autoFocus
               className="password-cross-input h-12 rounded-2xl border-white/10 bg-white/[.035] px-4 text-white placeholder:text-white/25"
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Workspace password"
+              placeholder="Пароль"
               type="password"
               value={password}
             />
@@ -144,7 +143,7 @@ function RouteLoadingFallback() {
     <div className="grid min-h-[60vh] place-items-center p-8" role="status">
       <LoaderCircle
         className="h-6 w-6 animate-spin text-[#ff9a89]"
-        aria-label="Loading view"
+        aria-label="Загрузка"
       />
     </div>
   );
@@ -186,17 +185,16 @@ class RouteErrorBoundary extends Component<
           <div className="signal-surface w-full rounded-[2rem] border border-[#ff8b7c]/20 bg-[#0c1119]/92 p-8 shadow-[0_24px_90px_rgba(0,0,0,.26)]">
             <AlertTriangle className="mx-auto h-7 w-7 text-[#ff9a89]" />
             <h1 className="mt-4 text-xl font-semibold">
-              This view could not be opened
+              Не удалось открыть страницу
             </h1>
             <p className="mt-3 text-sm leading-7 text-white/50">
-              Return to the dashboard or refresh the page. Your saved activity
-              has not been changed.
+              Вернись на главную или обнови страницу. Данные сохранены.
             </p>
             <a
               className="mt-6 inline-flex h-11 items-center rounded-full bg-[#e95448] px-5 text-[10px] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#f26456]"
               href="/"
             >
-              Return to dashboard
+              На главную
             </a>
           </div>
         </section>
@@ -222,7 +220,7 @@ function Router({ onLogout }: { onLogout: () => Promise<void> }) {
         className="samurai-site-ambient"
         aria-hidden="true"
         style={{
-          backgroundImage: `linear-gradient(138deg, rgba(5, 8, 13, 0.62) 0%, rgba(10, 16, 25, 0.5) 44%, rgba(8, 11, 18, 0.72) 100%), url(${inkToriiBackground})`,
+          backgroundImage: `linear-gradient(138deg, rgba(5, 8, 13, 0.80) 0%, rgba(10, 16, 25, 0.74) 44%, rgba(8, 11, 18, 0.85) 100%), url(${inkToriiBackground})`,
         }}
       />
       <div className="samurai-site-fog" aria-hidden="true" />
@@ -350,11 +348,10 @@ function AccessGate() {
         <section className="signal-surface w-full max-w-md rounded-[2rem] border border-[#ff8b7c]/20 bg-[#0c1119]/92 p-8 text-center">
           <AlertTriangle className="mx-auto h-8 w-8 text-[#ff9a89]" />
           <h1 className="mt-4 text-xl font-semibold">
-            Workspace is unavailable
+            Нет доступа
           </h1>
           <p className="mt-3 text-sm leading-7 text-white/50">
-            The secure session could not be started. Refresh the page or try
-            again shortly.
+            Не удалось начать сеанс. Обнови страницу или попробуй позже.
           </p>
         </section>
       </main>
@@ -366,7 +363,7 @@ function AccessGate() {
       <main className="grid min-h-screen place-items-center bg-[#080b10] text-white">
         <LoaderCircle
           className="h-6 w-6 animate-spin text-[#ff9a89]"
-          aria-label="Loading private workspace"
+          aria-label="Загрузка"
         />
       </main>
     );

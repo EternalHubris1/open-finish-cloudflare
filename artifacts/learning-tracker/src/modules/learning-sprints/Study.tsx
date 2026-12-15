@@ -1,6 +1,7 @@
 import { Link, useLocation, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import {
+  Download,
   BrainCircuit,
   Braces,
   Table2,
@@ -81,26 +82,78 @@ export default function Study() {
   const url = (route: string) =>
     route + (preview ? (route.includes("?") ? "&preview" : "?preview") : "");
   const go = (id: string) => url("/algorithms/data?task=" + id);
+  const pipeline = items.filter(({ task }) =>
+    task.id.startsWith("dojo-ds-pipe-"),
+  );
+  const groups = [
+    ["Векторы и поиск", ["dot", "cos", "rank", "hit"]],
+    ["Регрессия и обучение", ["predict", "mse", "fit", "step", "validate"]],
+    ["Классификация", ["metric", "threshold", "abstain"]],
+    ["Анализ сегментов", ["segments", "slice"]],
+  ] as const;
+  const row = (
+    { task, due, independent, attempted, review }: (typeof items)[number],
+    index: number,
+  ) => {
+    const source = references.find((r) => r.id === task.sourceId);
+    const base = items
+      .filter((i) => task.requires.includes(i.task.id))
+      .map((i) => i.task.title);
+    return (
+      <Link key={task.id} className="skill-task" href={go(task.id)}>
+        <span className="skill-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span>
+          {task.title}
+          <small>
+            {[
+              task.concept,
+              source && "Адаптация · " + source.title,
+              base.length ? "После «" + base.join("», «") + "»" : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </small>
+        </span>
+        <span className="skill-state">
+          {records.isSuccess &&
+            (due ? (
+              "Повторить"
+            ) : independent ? (
+              <CheckCircle2 aria-label="Решено" size={16} />
+            ) : attempted ? (
+              "В работе"
+            ) : null)}
+          {review && <time dateTime={review}>{review}</time>}
+        </span>
+        <ChevronRight size={16} />
+      </Link>
+    );
+  };
   return (
     <div
-      className={"learning-sprint-room study" + (home ? " practice-home" : "")}
+      className={
+        "learning-sprint-room study" +
+        (home ? " practice-home" : ds ? " ds-room" : "")
+      }
     >
       <header className="lab-head">
         {!home && (
           <Link className="lab-back" href={url("/algorithms")}>
-            ← Practice Lab
+            ← Практика
           </Link>
         )}
         <h1>
           {game
             ? "Прогноз по двум точкам"
             : ds
-              ? "Data Science и ML"
+              ? "DS и ML"
               : browse
                 ? "Материалы"
                 : sprints
                   ? "Учебные спринты"
-                  : "Practice Lab"}
+                  : "Практика"}
         </h1>
         {home && (
           <Link
@@ -120,7 +173,8 @@ export default function Study() {
                 [
                   "/learn/ds",
                   "DS и ML",
-                  "Модели, метрики и поиск",
+                  "Пайплайны, модели и метрики",
+                  Download,
                   BrainCircuit,
                 ],
                 ["/algorithms/path", "Алгоритмы", "Задачи на Python", Braces],
@@ -301,8 +355,30 @@ export default function Study() {
         </section>
       ) : (
         <>
-          <section aria-labelledby="study-next">
-            <h2 id="study-next">Короткая практика · DS и ML</h2>
+          <section className="ds-route">
+            <div className="ds-title">
+              <h2>Пайплайн прогноза доставки</h2>
+              {records.isSuccess && (
+                <span>
+                  {pipeline.filter((i) => i.independent).length} из{" "}
+                  {pipeline.length}
+                </span>
+              )}
+            </div>
+            <p>
+              От сырых заказов до выкладки модели. Шесть задач на Python с
+              автопроверкой.
+            </p>
+            <div className="pipeline-steps">{pipeline.map(row)}</div>
+          </section>
+          <section className="ds-library">
+            <div className="ds-title">
+              <h2>Карта навыков</h2>
+              <Link className="lab-back" href={url("/algorithms/due")}>
+                <RotateCcw size={15} />
+                Повторение
+              </Link>
+            </div>
             {records.isPending ? (
               <p role="status">Загружаем попытки…</p>
             ) : records.isError ? (
@@ -313,53 +389,54 @@ export default function Study() {
                 </button>
               </p>
             ) : (
-              <>
-                <div className="study-status">
-                  <progress
-                    aria-label="Самостоятельно по последней попытке"
-                    value={done}
-                    max={items.length}
-                  />
-                  <span>
-                    Самостоятельно · {done} из {items.length}
-                  </span>
-                </div>
-                {picks.length ? (
-                  <div className="study-picks">
-                    {picks.map(({ task, reason }, i) => (
-                      <Link key={task.id} href={go(task.id)}>
-                        <small>
-                          0{i + 1}　{reason}
-                        </small>
-                        <strong>
-                          {task.title} <ArrowRight size={16} />
-                        </strong>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <p>
-                    На сегодня повторений нет. Можно выбрать задачу ниже или
-                    вернуться к спринту.
-                  </p>
-                )}
-              </>
+              <div className="study-status">
+                <progress
+                  aria-label="Решено самостоятельно"
+                  value={done}
+                  max={items.length}
+                />
+                Самостоятельно · {done} из {items.length} с учётом пайплайна
+              </div>
             )}
+            {records.isSuccess && picks.length > 0 && (
+              <details>
+                <summary>Подборка на сегодня</summary>
+                {picks.map(({ task, reason }) => (
+                  <Link className="study-row" key={task.id} href={go(task.id)}>
+                    {task.title}
+                    <span>{reason}</span>
+                  </Link>
+                ))}
+                <p>
+                  После двух попыток с ошибкой или подсказкой в подборке
+                  появится базовая задача, если она ещё не решена
+                  самостоятельно.
+                </p>
+              </details>
+            )}
+            {groups.map(([name, ids]) => {
+              const tasks = items.filter((i) =>
+                ids.some((id) => i.task.id === "dojo-ds-" + id),
+              );
+              return (
+                <details key={name}>
+                  <summary>
+                    {name}
+                    <span>
+                      {records.isSuccess
+                        ? tasks.filter((i) => i.independent).length + " / "
+                        : ""}
+                      {tasks.length}
+                    </span>
+                  </summary>
+                  {tasks.map(row)}
+                </details>
+              );
+            })}
             <div className="study-links">
-              <Link href={url("/algorithms/due")}>
-                <RotateCcw size={15} />
-                Все повторения
+              <Link href={url("/algorithms/data")}>
+                Все задачи по данным <ArrowRight size={15} />
               </Link>
-              {!ds && (
-                <Link href={url("/learn/ds")}>
-                  Все задачи маршрута <ArrowRight size={15} />
-                </Link>
-              )}
-            </div>
-          </section>
-          {ds ? (
-            <section>
-              <h2>Карта навыков</h2>
               <button
                 type="button"
                 onClick={() => {
@@ -374,54 +451,10 @@ export default function Study() {
                   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
                 }}
               >
-                Скачать задачи и тесты · JSON
+                <Download size={15} /> Скачать задачи и тесты · JSON
               </button>
-              <p>
-                После двух попыток с помощью или ошибкой в подборке появится
-                связанная основа, если она ещё не решена самостоятельно. Отметки
-                берём из твоих попыток.
-              </p>
-              {items.map(({ task, due, independent, attempted, review }) => (
-                <Link className="study-row" key={task.id} href={go(task.id)}>
-                  <span>
-                    {task.title}
-                    <small>
-                      {task.concept} ·{" "}
-                      {task.kind === "adaptation"
-                        ? references.find((r) => r.id === task.sourceId)
-                            ?.title + " · адаптация"
-                        : "EternalDojo"}
-                      {task.requires.length
-                        ? " · Опора — " +
-                          items.find((i) => i.task.id === task.requires[0])
-                            ?.task.title
-                        : ""}
-                    </small>
-                  </span>
-                  <span>
-                    {records.isSuccess &&
-                      (due ? (
-                        "Повторить"
-                      ) : independent ? (
-                        <>
-                          <CheckCircle2 size={16} />
-                          Решено
-                        </>
-                      ) : attempted ? (
-                        "В работе"
-                      ) : (
-                        "Начать"
-                      ))}
-                    {review && <small>{review}</small>}
-                  </span>
-                </Link>
-              ))}
-              <Link className="study-row" href={url("/algorithms/data")}>
-                Открыть все задачи по данным, включая pandas и кейсы Colab{" "}
-                <ArrowRight size={18} />
-              </Link>
-            </section>
-          ) : null}
+            </div>
+          </section>
         </>
       )}
     </div>
