@@ -1750,7 +1750,7 @@ export default function Cabinet() {
                   </div>
                 </details>
               )}
-              <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="cabinet-resource-actions mt-5 grid gap-2">
                 <Button
                   onClick={() => openCabinetDialog()}
                   className="signal-button h-10 gap-2 rounded-xl bg-[#ffc268] text-[9px] font-bold uppercase tracking-[.12em] text-[#17120a] shadow-[0_10px_24px_rgba(255,194,104,.16)] hover:bg-[#ffd486]"
@@ -1762,7 +1762,7 @@ export default function Cabinet() {
                   onClick={() => openCabinetDialog(null, null, "repository")}
                   className="signal-button h-10 gap-2 rounded-xl border-[#ff8b7c]/20 bg-[#ff7868]/[.06] text-[9px] font-bold uppercase tracking-[.12em] text-[#ffb1a7] hover:bg-[#ff7868]/10 hover:text-white"
                 >
-                  <Github className="h-3.5 w-3.5" /> Добавить репозиторий
+                  <Github className="h-3.5 w-3.5" /> Репозиторий
                 </Button>
               </div>
             </div>

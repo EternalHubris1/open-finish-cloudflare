@@ -468,7 +468,7 @@ function Timeline({
     >
       <div className="grid md:grid-cols-[minmax(0,1.5fr)_minmax(15rem,.5fr)]">
         <div className="min-w-0 p-6 md:p-9">
-          <div className="mb-5 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <div className="energy-heading mb-6 grid grid-cols-[minmax(0,1fr)] gap-4">
             <div>
               <p
                 className={`text-[9px] font-bold uppercase tracking-[.28em] ${light ? "text-[#91463f]" : "text-[#ff8b7c]"}`}
@@ -483,7 +483,7 @@ function Timeline({
               {lastMarkedDay ? (
                 <div
                   className={`last-marked-summary mt-3 flex flex-wrap items-center gap-2.5 ${light ? "text-[#574e63]" : "text-white/56"}`}
-                  aria-label="Last marked day summary"
+                  aria-label="Последняя запись"
                 >
                   <span className="last-marked-label">Последняя запись</span>
                   <span
@@ -491,7 +491,7 @@ function Timeline({
                   >
                     {format(
                       new Date(`${lastMarkedDay.date}T00:00:00`),
-                      "EEEE, d MMMM",
+                      "d MMMM",
                     )}
                   </span>
                   {lastMarkedDay.focusMinutes > 0 && (
@@ -522,8 +522,8 @@ function Timeline({
               </p>
             </div>
             <div
-              className={`energy-metrics hidden min-w-[284px] overflow-hidden rounded-2xl border text-center lg:grid lg:grid-cols-[1.14fr_.78fr_1.14fr] ${light ? "border-black/[.08] bg-black/[.025] text-black/45" : "border-white/[.08] bg-black/10 text-white/35"}`}
-              aria-label="Weekly activity summary"
+              className={`energy-metrics grid rounded-2xl border text-center ${light ? "border-black/[.08] bg-black/[.025] text-black/70" : "border-white/[.08] bg-black/10 text-white/70"}`}
+              aria-label="Итоги недели"
             >
               <div
                 className={`px-3 py-3 ${light ? "border-black/[.08]" : "border-white/[.08]"} border-r`}
@@ -559,45 +559,6 @@ function Timeline({
                   лучший день
                 </span>
               </div>
-            </div>
-          </div>
-          <div
-            className={`mb-5 grid grid-cols-3 overflow-hidden rounded-2xl border text-center sm:hidden ${light ? "border-black/[.08] bg-black/[.025] text-black/45" : "border-white/[.08] bg-black/10 text-white/35"}`}
-            aria-label="Weekly activity summary"
-          >
-            <div
-              className={`px-2 py-3 ${light ? "border-black/[.08]" : "border-white/[.08]"} border-r`}
-            >
-              <p
-                className={`text-base font-semibold leading-none tabular-nums ${light ? "text-black/78" : "text-white/90"}`}
-              >
-                {minutesLabel(weekTotal)}
-              </p>
-              <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.1em]">
-                За неделю
-              </span>
-            </div>
-            <div
-              className={`px-2 py-3 ${light ? "border-black/[.08]" : "border-white/[.08]"} border-r`}
-            >
-              <p
-                className={`text-base font-semibold leading-none tabular-nums ${light ? "text-black/78" : "text-white/90"}`}
-              >
-                {activeDays}/7
-              </p>
-              <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.08em]">
-                Активных дней
-              </span>
-            </div>
-            <div className="px-2 py-3">
-              <p
-                className={`text-base font-semibold leading-none tabular-nums ${light ? "text-black/78" : "text-white/90"}`}
-              >
-                {minutesLabel(bestDay)}
-              </p>
-              <span className="mt-2 block text-[7px] font-bold uppercase tracking-[.1em]">
-                Лучший день
-              </span>
             </div>
           </div>
           <div
@@ -755,13 +716,6 @@ function Timeline({
                             <span className="block font-semibold leading-none">
                               {minutesLabel(day.focusMinutes)}
                             </span>
-                            {isToday && (
-                              <span
-                                className={`mt-1 block text-[7px] font-bold uppercase tracking-[.11em] ${light ? "text-black/42" : "text-white/42"}`}
-                              >
-                                сегодня
-                              </span>
-                            )}
                             {day.sportMinutes > 0 && (
                               <span className="mt-1 block text-[7px] font-semibold leading-none text-[#8bd2c2]">
                                 + {minutesLabel(day.sportMinutes)} спорт
@@ -808,7 +762,7 @@ function Timeline({
                       >
                         {isToday
                           ? "Сегодня"
-                          : format(new Date(`${day.date}T00:00:00`), "EEE")}
+                          : format(new Date(`${day.date}T00:00:00`), "EEEEEE")}
                       </span>
                     </button>
                   );
@@ -1372,7 +1326,7 @@ export default function DashboardV2() {
           />
           <div className="dashboard-hero-clouds" aria-hidden="true" />
           <div className="dashboard-hero-fog" aria-hidden="true" />
-          <div className="relative z-10 grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(11rem,.42fr)] xl:grid-cols-[1fr_.58fr] xl:gap-10">
+          <div className="relative z-10 grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_auto] xl:gap-10">
             <div>
               <div
                 className={`dashboard-hero-meta mb-3 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] sm:mb-5 sm:gap-3 sm:pr-20 sm:text-[10px] sm:tracking-[.22em] ${light ? "text-[#91463f]" : "text-[#ff9a89]"}`}
@@ -1387,14 +1341,14 @@ export default function DashboardV2() {
                 <span className={light ? "text-black/28" : "text-white/24"}>
                   ·
                 </span>
-                <span className={light ? "text-black/40" : "text-white/35"}>
+                <span className={light ? "text-black/40" : "text-white/65"}>
                   В фокусе
                 </span>
               </div>
               <h1
                 className={`dashboard-hero-title max-w-3xl text-[2.1rem] font-semibold leading-[.98] tracking-[-.04em] sm:text-5xl md:text-[3.35rem] xl:text-6xl ${light ? "text-[#181719]" : "text-white"}`}
               >
-                <span className="dashboard-hero-focus">{focus?.name}.</span>
+                <span className="dashboard-hero-focus">{focus?.name}</span>
 
               </h1>
               <p
@@ -1432,7 +1386,7 @@ export default function DashboardV2() {
               </p>
               <div
                 className={`dashboard-mobile-effort mt-4 rounded-[1.2rem] border px-3.5 py-3 sm:hidden ${light ? "border-black/[.08] bg-black/[.025]" : "border-[#ff8b7c]/18 bg-[#080b10]/48"}`}
-                aria-label={`Today’s deliberate effort: ${minutesLabel(practiceMinutesToday(dashboard.totalMinutesToday, dashboard.sportMinutesToday))}${dashboard.sportMinutesToday > 0 ? ` and ${minutesLabel(dashboard.sportMinutesToday)} спорта` : ""}`}
+                aria-label={`Занятия сегодня · ${minutesLabel(practiceMinutesToday(dashboard.totalMinutesToday, dashboard.sportMinutesToday))}${dashboard.sportMinutesToday > 0 ? ` и ${minutesLabel(dashboard.sportMinutesToday)} спорта` : ""}`}
               >
                 <p
                   className={`text-[8px] font-bold uppercase tracking-[.2em] ${light ? "text-black/42" : "text-[#ffb1a7]/70"}`}
@@ -1451,9 +1405,9 @@ export default function DashboardV2() {
                     )}
                   </p>
                   <p
-                    className={`max-w-28 text-right text-[10px] leading-4 ${light ? "text-black/45" : "text-white/45"}`}
+                    className={`text-right text-xs leading-4 ${light ? "text-black/45" : "text-white/45"}`}
                   >
-                    Занятий за день · {dashboard.activitiesTodayCompleted}
+                    Занятий · {dashboard.activitiesTodayCompleted}
                   </p>
                 </div>
                 {dashboard.sportMinutesToday > 0 && (
@@ -1467,8 +1421,7 @@ export default function DashboardV2() {
                   <p
                     className={`mt-3 flex items-center gap-2 text-sm ${light ? "text-[#536987]" : "text-[#c2d2e9]"}`}
                   >
-                    <MoonStar className="h-4 w-4" /> Rest day remains separate
-                    from recorded sessions
+                    <MoonStar className="h-4 w-4" /> День отдыха отмечен
                   </p>
                 )}
               </div>
@@ -1506,7 +1459,7 @@ export default function DashboardV2() {
                       {dashboard.overallCurrentStreak}
                     </p>
                     <span
-                      className={`text-[8px] font-bold uppercase tracking-[.2em] ${light ? "text-black/35" : "text-white/25"}`}
+                      className={`streak-caption ${light ? "text-black/65" : "text-white/75"}`}
                     >
                       дней подряд
                     </span>
@@ -1520,9 +1473,9 @@ export default function DashboardV2() {
                       {focusStreak?.currentStreak ?? 0}
                     </p>
                     <span
-                      className={`text-[8px] uppercase tracking-widest ${light ? "text-black/30" : "text-white/25"}`}
+                      className={`streak-caption ${light ? "text-black/65" : "text-white/75"}`}
                     >
-                      {focus?.name} подряд
+                      дней в фокусе
                     </span>
                   </div>
                   <div>
@@ -1532,7 +1485,7 @@ export default function DashboardV2() {
                       {dashboard.totalAchievements}
                     </p>
                     <span
-                      className={`text-[8px] uppercase tracking-widest ${light ? "text-black/30" : "text-white/25"}`}
+                      className={`streak-caption ${light ? "text-black/65" : "text-white/75"}`}
                     >
                       наград
                     </span>
