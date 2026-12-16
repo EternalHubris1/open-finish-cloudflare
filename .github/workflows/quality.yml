@@ -47,7 +47,7 @@ jobs:
       - name: Verify practice bank and review scheduling
         run: |
           node modules/learning-sprints/check-bank.mjs
-          node --test modules/learning-sprints/linear-models.test.ts artifacts/learning-tracker/src/modules/algorithm-trainer/ds-practice.test.ts artifacts/learning-tracker/src/modules/learning-sprints/line-game.test.ts
+          node --test modules/learning-sprints/linear-models.test.ts artifacts/learning-tracker/src/modules/algorithm-trainer/ds-practice.test.ts artifacts/learning-tracker/src/modules/learning-sprints/line-game.test.ts artifacts/learning-tracker/src/modules/learning-sprints/probability.test.ts
 
       - name: Verify local interview adaptation fixtures
         run: node --input-type=module -e "import {catalog} from './artifacts/learning-tracker/src/modules/algorithm-trainer/catalog.ts'; console.log(JSON.stringify(catalog.filter(p => p.id.startsWith('lc-') && p.tests)))" | python3 modules/algorithm-trainer/verify-adaptations.py

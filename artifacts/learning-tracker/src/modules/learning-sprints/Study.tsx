@@ -26,6 +26,7 @@ import SystemDesign from "./SystemDesign";
 import { LineGame } from "./LineGame";
 import { sources } from "./ml-services";
 
+import { Now, ProbabilityCard, ProbabilitySprint } from "./LearningPath";
 import "./study.css";
 import "./lab.css";
 
@@ -82,6 +83,8 @@ export default function Study() {
   const url = (route: string) =>
     route + (preview ? (route.includes("?") ? "&preview" : "?preview") : "");
   const go = (id: string) => url("/algorithms/data?task=" + id);
+  if (path === "/learn/probability")
+    return <ProbabilitySprint preview={preview} />;
   const pipeline = items.filter(({ task }) =>
     task.id.startsWith("dojo-ds-pipe-"),
   );
@@ -165,6 +168,7 @@ export default function Study() {
           </Link>
         )}
       </header>
+      {(home || sprints) && <Now preview={preview} compact={home && !course} />}
       {home ? (
         <div className="practice-list">
           <section className="lab-subjects" aria-label="Направления">
@@ -193,7 +197,7 @@ export default function Study() {
                 [
                   "/learn/sprints",
                   "Спринты",
-                  "Линейные модели и ML-сервисы",
+                  "Вероятность, модели и ML-сервисы",
                   CalendarRange,
                 ],
               ] as const
@@ -332,6 +336,7 @@ export default function Study() {
         </div>
       ) : sprints ? (
         <div id="learning-sprints" className="space-y-4">
+          <ProbabilityCard preview={preview} />
           <LinearModelsSprintCard />
           <MlServicesSprintCard preview={preview} />
         </div>

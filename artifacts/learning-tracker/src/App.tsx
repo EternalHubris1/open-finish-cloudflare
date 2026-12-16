@@ -264,6 +264,7 @@ function Router({ onLogout }: { onLogout: () => Promise<void> }) {
               <Route path="/activities" component={Activities} />
               <Route path="/learn" component={Study} />
               <Route path="/learn/sprints" component={Study} />
+              <Route path="/learn/probability" component={Study} />
               <Route path="/learn/system-design" component={Study} />
               <Route path="/learn/predict" component={Study} />
               <Route path="/learn/ds" component={Study} />
