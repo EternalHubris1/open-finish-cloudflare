@@ -482,8 +482,8 @@ function Lesson({
   );
 }
 export const linearSprintPath = "/reflections/sprints/linear-models";
-function useSprintRecords() {
-  return useQuery<LessonRecord[]>({
+export function useSprintRecords(enabled=true) {
+  return useQuery<LessonRecord[]>({ enabled,
     queryKey,
     queryFn: () => (preview ? Promise.resolve(previewRecords()) : request()),
     retry: false,

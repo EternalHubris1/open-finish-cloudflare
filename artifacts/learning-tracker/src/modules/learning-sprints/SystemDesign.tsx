@@ -49,21 +49,31 @@ const groups = [
 }));
 const all = groups.flatMap((g) => g.lessons);
 const lessonUrl = (id: string) => sources.systemDesign + "#/" + id + "/1";
+function readDesign(key: string) {
+  try {
+    const ids: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return new Set(
+      all
+        .filter((l) => Array.isArray(ids) && ids.includes(l.id))
+        .map((l) => l.id),
+    );
+  } catch {
+    return new Set<string>();
+  }
+}
+
+export function designSteps(preview: boolean) {
+  const done = readDesign("dojo.design.v1" + (preview ? ".preview" : ""));
+  return all.map((l) => ({
+    title: l.name,
+    done: done.has(l.id),
+    href: "/learn/system-design",
+  }));
+}
 export default function SystemDesign({ preview }: { preview: boolean }) {
   const key = "dojo.design.v1" + (preview ? ".preview" : "");
   const [saved, setSaved] = useState(true);
-  const [done, setDone] = useState(() => {
-    try {
-      const ids: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-      return new Set(
-        all
-          .filter((l) => Array.isArray(ids) && ids.includes(l.id))
-          .map((l) => l.id),
-      );
-    } catch {
-      return new Set<string>();
-    }
-  });
+  const [done, setDone] = useState(() => readDesign(key));
   const next = all.find((l) => !done.has(l.id));
   const [active, setActive] = useState(() =>
     groups.findIndex((g) => g.lessons.some((l) => l.id === next?.id)),

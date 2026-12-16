@@ -33,6 +33,11 @@ function readProgress(): Set<string> {
   }
 }
 
+export function serviceSteps() {
+ const done = readProgress();
+ return required.map(c => ({title:c.title,done:isComplete(c,done),href:mlSprintPath+"?step="+c.id}));
+}
+
 function Source({ href, children }: { href: string; children: string }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className="ml-source">
     {children}<ExternalLink size={14} aria-hidden="true" />
