@@ -555,9 +555,9 @@ export default function Settings() {
                 </div>
               ) : (
                 <div>
-                  <div className="flex items-start justify-between mb-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                     <div>
-                      <h2 className="text-4xl font-bold mb-4 text-white tracking-wide">
+                      <h2 className="break-words [overflow-wrap:anywhere] text-3xl sm:text-4xl font-semibold mb-4 text-white tracking-tight">
                         {profile.username}
                       </h2>
                       {profile.bio ? (
@@ -573,7 +573,7 @@ export default function Settings() {
                     <Button
                       variant="outline"
                       onClick={handleEdit}
-                      className="rounded-2xl px-6 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 backdrop-blur-xl text-white/70 hover:text-white"
+                      className="shrink-0 rounded-2xl px-3 sm:px-6 uppercase tracking-wider text-[11px] font-bold bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 backdrop-blur-xl text-white/70 hover:text-white"
                       data-testid="button-edit-profile"
                     >
                       Изменить
